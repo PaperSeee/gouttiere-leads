@@ -176,6 +176,9 @@ export default function BlogGouttiereGelHiver() {
               La meilleure protection contre le gel n&apos;est pas un gadget mais un <strong>nettoyage complet à l&apos;automne</strong>. Une gouttière propre, bien pentée et avec des descentes dégagées évacue l&apos;eau au lieu de la laisser stagner et geler. C&apos;est le geste le plus efficace — et le moins cher — pour traverser l&apos;hiver bruxellois sans dégâts.
             </p>
             <p>
+              Inspection, extraction des dépôts, rinçage, débouchage des descentes et test d&apos;écoulement : le détail d&apos;une prestation est sur notre page <Link href="/services/nettoyage-gouttieres">nettoyage de gouttières</Link>.
+            </p>
+            <p>
               Un <Link href="/">nettoyage de gouttières à Bruxelles</Link> avant les premières gelées coûte dès 80 € ; la grille complète est sur la page <Link href="/tarifs">tarifs</Link>.
             </p>
 

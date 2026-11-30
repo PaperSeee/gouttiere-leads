@@ -170,7 +170,7 @@ export default function BlogProduitsNettoyageGouttieresBruxellesPage() {
               Les risques d&apos;une intervention DIY mal sécurisée à Bruxelles : chute (première cause d&apos;accidents domestiques graves en Belgique), endommagement du zinc avec un jet haute pression mal réglé, ou traitement inefficace faute d&apos;accès complet à toute la longueur des gouttières.
             </p>
             <p>
-              Si vous avez un doute sur l&apos;état de vos gouttières ou si votre maison dépasse le rez+1, une intervention professionnelle est plus sûre et souvent plus économique sur le long terme.
+              Si vous avez un doute sur l&apos;état de vos gouttières ou si votre maison dépasse le rez+1, une intervention professionnelle est plus sûre et souvent plus économique sur le long terme. Ce que comprend une prestation complète (extraction des dépôts, rinçage, débouchage des descentes, test d&apos;écoulement) est détaillé sur notre page <Link href="/services/nettoyage-gouttieres">nettoyage de gouttières</Link>.
             </p>
 
           </article>
