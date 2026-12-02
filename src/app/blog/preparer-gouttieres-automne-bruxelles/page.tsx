@@ -355,7 +355,7 @@ export default function BlogAutomneGouttieresBruxellesPage() {
               Le coût d'un nettoyage préventif — entre 80 et 200€ selon le type de bâtiment — est sans commune mesure avec celui d'une intervention d'urgence suite à des dégâts des eaux, qui peut rapidement atteindre plusieurs milliers d'euros (réparation de plafond, traitement contre les moisissures, séchage des murs, etc.).
             </p>
             <p>
-              Vous souhaitez planifier un nettoyage avant l'automne ? Contactez-nous dès maintenant pour un devis gratuit. Votre demande est transmise à un professionnel indépendant qui intervient dans les 19 communes de la région bruxelloise ; la date d'intervention se fixe avec lui.
+              Vous souhaitez planifier un nettoyage avant l'automne ? Contactez-nous dès maintenant pour un devis gratuit. Votre demande est enregistrée par nos soins et, avec votre accord, transmise à des professionnels de votre région ; la date d'intervention se fixe avec le professionnel retenu.
             </p>
           </div>
 

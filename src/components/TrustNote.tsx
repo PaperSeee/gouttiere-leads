@@ -21,7 +21,7 @@ export default function TrustNote({ className = "", tone = "light" }: { classNam
         ))}
       </ul>
       <p className="mt-2 leading-snug">
-        Votre demande est transmise à un professionnel indépendant qui intervient dans votre commune.{" "}
+        Votre demande est enregistrée par nos soins et, avec votre accord, transmise à des professionnels de votre région.{" "}
         <Link href="/a-propos" className={`font-semibold ${link}`}>
           Comment fonctionne le service
         </Link>

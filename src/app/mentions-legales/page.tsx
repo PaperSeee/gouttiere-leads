@@ -49,9 +49,9 @@ export default function MentionsLegales() {
               <h2 className="text-xl font-bold text-gray-900 mb-3">3. Nature du service</h2>
               <p className="text-gray-600 leading-relaxed mb-3">
                 Ce site est un service d&apos;information et de mise en relation. L&apos;éditeur n&apos;effectue
-                lui-même aucune intervention : votre demande est transmise à un professionnel indépendant, seul
-                responsable de son devis, de ses prix, de ses délais et des travaux qu&apos;il réalise. Le numéro
-                affiché sur le site est un numéro de contact qui vous met en relation avec ce professionnel.
+                lui-même aucune intervention : votre demande est enregistrée par ses soins et, si vous cochez la
+                case prévue dans le formulaire, transmise à des professionnels de votre région, seuls responsables
+                de leur devis, de leurs prix, de leurs délais et des travaux qu&apos;ils réalisent.
               </p>
               <p className="text-gray-600 leading-relaxed">
                 Les prix cités sur le site sont des prix indicatifs, pas un devis : le prix exact est fixé par le
