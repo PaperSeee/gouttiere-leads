@@ -2,7 +2,7 @@
 // Formulaire de demande de devis en 2 étapes (02/12/2026), commun aux 11 sites leadgen (source : ~/leads-bruxelles/bobex/kit/).
 // Étape 1 : besoin, code postal (commune remplie seule), téléphone. Étape 2 : coordonnées obligatoires pour le devis,
 // 2-3 questions de la catégorie, description, consentement (non pré-coché, obligatoire) + offres promotionnelles (facultatif).
-// Envoi : POST /api/devis (route du site) → relais (copie cockpit + envoi au partenaire) + webhook Make (copie de secours).
+// Envoi : POST /api/devis (route du site) → relais (copie cockpit + envoi au partenaire). Aucune copie Make / Google Sheet.
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import CFG from "@/lib/bobex-site";
@@ -10,7 +10,7 @@ import { QUESTIONS, type Question } from "@/lib/bobex-questions";
 import st from "./Devis.module.css";
 
 type L = "fr" | "nl";
-export const POLITIQUE_VERSION = "2026-12-02-v2"; // texte archivé : ~/leads-bruxelles/bobex/versions/<version>/
+export const POLITIQUE_VERSION = "2026-12-02-v3"; // texte archivé : ~/leads-bruxelles/bobex/versions/<version>/
 const T = {
   fr: {
     etape: (n: number) => `Étape ${n} sur 2`, besoin: "De quoi avez-vous besoin ?", cp: "Code postal", cpPh: "Ex. 1050", commune: "Commune",

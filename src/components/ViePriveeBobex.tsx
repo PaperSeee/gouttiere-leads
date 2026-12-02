@@ -1,5 +1,6 @@
 // Section « demandes de devis » de la politique de confidentialité (accord de données Bobex 4.1).
-// Version 2026-12-02-v2 (durées alignées sur l'accord 4.1.2 / 9.1, Make en secours seulement, contact e-mail).
+// Version 2026-12-02-v3 : durées alignées sur l'accord 4.1.2 / 9.1, contact e-mail, sous-traitants = Cloudflare + Contabo
+// seulement (Make et Google Sheets retirés du flux des leads Bobex le 02/12). v2 archivée (Make en secours, Google).
 // Toute modification du texte = nouvelle VERSION ici + POLITIQUE_VERSION (DevisBobex) + archive versions/ (archiver.mjs).
 // Kit commun : ~/leads-bruxelles/bobex/kit/ — ne pas éditer site par site.
 // Seul endroit du site (avec la case de consentement) où le nom Bobex apparaît (contrat 11.5).
@@ -15,9 +16,9 @@ const T = {
       "Offres promotionnelles : seulement si vous cochez la deuxième case, qui est facultative.",
       "Responsable du traitement pour la collecte : Ilias Dorhmi, entreprise individuelle HqDigital (BCE BE 1043.624.483). Contact vie privée : ilias300@outlook.be.",
       "Durées de conservation de ces demandes (elles remplacent toute autre durée indiquée sur cette page) : la copie complète de votre demande est effacée automatiquement 12 mois après sa réception, ou 3 mois après si elle n'a pas été transmise à Bobex.com NV. La preuve de votre accord (date et heure de notre serveur, page, texte exact de la case, version de cette politique, adresse IP, navigateur et numéro de dossier) est gardée 6 ans : Bobex.com NV conserve les demandes 5 ans et nous devons pouvoir prouver votre accord pendant toute cette durée. Elle est ensuite effacée.",
-      "Nos sous-traitants pour ces demandes : Cloudflare, Inc. (hébergement du site et sauvegarde chiffrée ; société américaine, certifiée au Data Privacy Framework UE–États-Unis) et Contabo GmbH (serveur relais qui garde la copie et la preuve, Allemagne). Seulement si ce serveur est en panne : Make (copie de secours, serveurs dans l'Union européenne) et Google (Google Sheets, registre de secours ; certifié au Data Privacy Framework). Destinataire : Bobex.com NV, responsable de traitement indépendant.",
+      "Nos sous-traitants pour ces demandes : Cloudflare, Inc. (hébergement du site et stockage de la sauvegarde chiffrée ; société américaine, certifiée au Data Privacy Framework UE–États-Unis) et Contabo GmbH (serveur qui garde la copie de votre demande et la preuve de votre accord, Allemagne). Aucun autre service ne reçoit votre demande. Destinataire : Bobex.com NV, responsable de traitement indépendant.",
       "Vos droits (accès, rectification, effacement, opposition, retrait de votre accord) : écrivez à ilias300@outlook.be ou passez par la page contact. Nous répondons dans un délai d'un mois et transmettons votre demande à Bobex.com NV quand elle la concerne. Vous pouvez aussi vous adresser à l'Autorité de protection des données (autoriteprotectiondonnees.be).",
-      "Version de cette section : 2026-12-02-v2.",
+      "Version de cette section : 2026-12-02-v3.",
     ],
     lien: "Politique de confidentialité de Bobex",
     url: "https://www.bobex.be/fr-be/protection-de-la-vie-privee/",
@@ -32,9 +33,9 @@ const T = {
       "Promotionele aanbiedingen: alleen als u het tweede, vrijblijvende vakje aanvinkt.",
       "Verwerkingsverantwoordelijke voor de inzameling: Ilias Dorhmi, eenmanszaak HqDigital (KBO BE 1043.624.483). Contact privacy: ilias300@outlook.be.",
       "Bewaartermijnen van deze aanvragen (ze vervangen elke andere termijn op deze pagina): de volledige kopie van uw aanvraag wordt automatisch gewist 12 maanden na ontvangst, of na 3 maanden als ze niet aan Bobex.com NV werd doorgegeven. Het bewijs van uw toestemming (datum en uur van onze server, pagina, exacte tekst van het vakje, versie van dit beleid, IP-adres, browser en dossiernummer) wordt 6 jaar bewaard: Bobex.com NV bewaart de aanvragen 5 jaar en wij moeten uw toestemming gedurende die hele periode kunnen bewijzen. Daarna wordt het gewist.",
-      "Onze verwerkers voor deze aanvragen: Cloudflare, Inc. (hosting van de site en versleutelde back-up; Amerikaans bedrijf, gecertificeerd onder het EU-VS Data Privacy Framework) en Contabo GmbH (relaisserver die de kopie en het bewijs bewaart, Duitsland). Enkel als die server uitvalt: Make (reservekopie, servers in de Europese Unie) en Google (Google Sheets, reserveregister; gecertificeerd onder het Data Privacy Framework). Ontvanger: Bobex.com NV, zelfstandige verwerkingsverantwoordelijke.",
+      "Onze verwerkers voor deze aanvragen: Cloudflare, Inc. (hosting van de site en opslag van de versleutelde back-up; Amerikaans bedrijf, gecertificeerd onder het EU-VS Data Privacy Framework) en Contabo GmbH (server die de kopie van uw aanvraag en het bewijs van uw toestemming bewaart, Duitsland). Geen enkele andere dienst ontvangt uw aanvraag. Ontvanger: Bobex.com NV, zelfstandige verwerkingsverantwoordelijke.",
       "Uw rechten (inzage, verbetering, wissing, bezwaar, intrekking van uw toestemming): schrijf naar ilias300@outlook.be of gebruik de contactpagina. Wij antwoorden binnen een maand en geven uw verzoek door aan Bobex.com NV als het haar aanbelangt. U kunt ook terecht bij de Gegevensbeschermingsautoriteit (gegevensbeschermingsautoriteit.be).",
-      "Versie van dit onderdeel: 2026-12-02-v2.",
+      "Versie van dit onderdeel: 2026-12-02-v3.",
     ],
     lien: "Privacybeleid van Bobex",
     url: "https://www.bobex.be/nl-be/privacybeleid/",

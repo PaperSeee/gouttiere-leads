@@ -1,16 +1,17 @@
 // Demandes de devis du formulaire en 2 étapes (DevisBobex) — 02/12/2026, sécurisé le 02/12 (bobex/RAPPORT-securite.md).
-// Fichier commun aux 11 sites (source : ~/leads-bruxelles/bobex/kit/devis-route.ts ; seules SITE et MAKE_WEBHOOK changent).
+// Fichier commun aux 11 sites (source : ~/leads-bruxelles/bobex/kit/devis-route.ts ; seule SITE change).
 // 1. refuse les robots : champ piège « website » rempli, formulaire rempli en moins de 4 s (dureeMs) ;
 // 2. vérifie les champs, la zone (Bruxelles + Wallonie) et le consentement : case cochée (accepte === true) ET texte
 //    reçu identique, caractère pour caractère, au texte officiel archivé de la version (~/leads-bruxelles/bobex/versions/) ;
 // 3. horodatage officiel de la preuve = heure du serveur (celle du navigateur est gardée à côté) ;
 // 4. envoie la demande au relais (RELAIS_URL + RELAIS_SECRET, secrets du worker) : copie cockpit, contrôles anti-abus
 //    (limites par IP et par téléphone, numéros et e-mails jetables → « à vérifier »), puis transmission au partenaire ;
-// 5. copie Make (Google Sheet) UNIQUEMENT si le relais est injoignable (secours), jamais pour une demande de test.
+// 5. AUCUNE copie ailleurs (ni Make, ni Google Sheet, depuis le 02/12) : si le relais est injoignable, la demande est
+//    refusée (502), rien n'est stocké, le visiteur garde sa saisie et réessaie ; la surveillance (toutes les 10 min) alerte
+//    Ilias sur Telegram sans aucune donnée personnelle.
 import { NextResponse } from "next/server";
 
 const SITE = "nettoyage-gouttieres-bruxelles.be";
-const MAKE_WEBHOOK = "https://hook.eu1.make.com/9rl39iles3anfazn0o322yorpku1wwwj";
 // Textes officiels de la case de consentement, par version de la politique (archivés avec empreinte sha256 dans
 // ~/leads-bruxelles/bobex/versions/<version>/). Une nouvelle version = nouvelle entrée ici, dans le relais ET dans l'archive.
 const CONSENTEMENTS: Record<string, { fr: string; nl: string }> = {
@@ -19,6 +20,10 @@ const CONSENTEMENTS: Record<string, { fr: string; nl: string }> = {
     nl: "Ik ga ermee akkoord dat mijn aanvraag wordt doorgegeven aan Bobex.com NV, die ze doorstuurt naar vakmensen uit mijn regio om offertes te ontvangen.",
   },
   "2026-12-02-v2": {
+    fr: "J'accepte que ma demande soit transmise à Bobex.com NV, qui la transmet à des professionnels de ma région pour recevoir des devis.",
+    nl: "Ik ga ermee akkoord dat mijn aanvraag wordt doorgegeven aan Bobex.com NV, die ze doorstuurt naar vakmensen uit mijn regio om offertes te ontvangen.",
+  },
+  "2026-12-02-v3": {
     fr: "J'accepte que ma demande soit transmise à Bobex.com NV, qui la transmet à des professionnels de ma région pour recevoir des devis.",
     nl: "Ik ga ermee akkoord dat mijn aanvraag wordt doorgegeven aan Bobex.com NV, die ze doorstuurt naar vakmensen uit mijn regio om offertes te ontvangen.",
   },
@@ -75,7 +80,6 @@ export async function POST(req: Request) {
       userAgent: s(req.headers.get("user-agent") || c.userAgent, 200), ip,
     },
   };
-  const test = /^TEST\b/i.test(L.remarques);
 
   const env: Record<string, string | undefined> = (typeof process !== "undefined" && process.env) || {};
   // Relais : { id } si accepté ; { refus, code } s'il refuse (limite, données) ; null s'il est injoignable.
@@ -90,21 +94,6 @@ export async function POST(req: Request) {
   }
   if (rel?.id) return NextResponse.json({ ok: true, id: rel.id });
   if (rel?.refus) return refus(rel.refus, rel.code === 429 ? 429 : 400);
-  if (test) return refus("transmission", 502);
-
-  // Secours : relais injoignable → copie Make (Google Sheet) avec la preuve complète, à réinjecter dans le relais
-  // (procédure : ~/leads-bruxelles/bobex/rgpd/procedure-secours-make.md). Jamais transmise au partenaire depuis la Sheet.
-  try {
-    const r = await fetch(env.WEBHOOK_URL || MAKE_WEBHOOK, {
-      method: "POST", headers: { "Content-Type": "application/json" }, signal: AbortSignal.timeout(8000),
-      body: JSON.stringify({
-        site: SITE, name: `${L.prenom} ${L.nom}`, phone: tel, commune: `${cp} ${L.commune}`, email: L.email, service: lead.besoin, page, receivedAt: recuLe,
-        destination: "bobex", relaisId: "relais injoignable",
-        message: `[SECOURS relais injoignable : réinjecter dans le relais, ne pas transmettre à la main] ${lead.besoin} — ${L.adresse}, ${cp} ${L.commune} — ${L.remarques} — Consentement : OUI, version ${version}, ${recuLe} (heure serveur), IP ${ip}, page ${lead.consentement.url}`,
-        consentPartner: "oui", consentText: officiel, consentUrl: lead.consentement.url, consentAt: recuLe, consentVersion: version, lead,
-      }),
-    });
-    if (r.ok) return NextResponse.json({ ok: true, id: "secours" });
-  } catch { /* rien */ }
+  // Relais injoignable : rien n'est copié ailleurs (pas de Make / Google Sheet pour les leads Bobex).
   return refus("transmission", 502);
 }
