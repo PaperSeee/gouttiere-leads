@@ -192,6 +192,11 @@ export default function Footer() {
                   Mentions légales
                 </Link>
               </li>
+              <li>
+                <Link href="/confidentialite" className="hover:text-accent transition-colors">
+                  Politique de confidentialité
+                </Link>
+              </li>
             </ul>
             <div className="mt-6 p-3 bg-brand-deep rounded-lg text-sm">
               <p className="text-white font-semibold">Horaires</p>
@@ -214,6 +219,9 @@ export default function Footer() {
           <div className="flex gap-4">
             <Link href="/mentions-legales" className="hover:text-gray-300">
               Mentions légales
+            </Link>
+            <Link href="/confidentialite" className="hover:text-gray-300">
+              Confidentialité
             </Link>
             <Link href="/contact" className="hover:text-gray-300">
               Contact

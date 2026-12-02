@@ -10,7 +10,7 @@ import { QUESTIONS, type Question } from "@/lib/bobex-questions";
 import st from "./Devis.module.css";
 
 type L = "fr" | "nl";
-export const POLITIQUE_VERSION = "2026-12-02-v3"; // texte archivé : ~/leads-bruxelles/bobex/versions/<version>/
+export const POLITIQUE_VERSION = "2026-12-02-v4"; // texte archivé : ~/leads-bruxelles/bobex/versions/<version>/
 const T = {
   fr: {
     etape: (n: number) => `Étape ${n} sur 2`, besoin: "De quoi avez-vous besoin ?", cp: "Code postal", cpPh: "Ex. 1050", commune: "Commune",

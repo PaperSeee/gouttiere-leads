@@ -1,11 +1,11 @@
-import ViePriveeBobex from "@/components/ViePriveeBobex";
 import type { Metadata } from "next";
+import Link from "next/link";
 import Breadcrumb from "@/components/Breadcrumb";
 
 export const metadata: Metadata = {
   title: { absolute: "Mentions légales | Gouttières Bruxelles" },
   description:
-    "Mentions légales de nettoyage-gouttieres-bruxelles.be : éditeur HqDigital, hébergeur, nature du service de mise en relation et protection des données.",
+    "Mentions légales de nettoyage-gouttieres-bruxelles.be : éditeur HqDigital, hébergeur, nature du service de mise en relation et lien vers la politique de confidentialité.",
   alternates: { canonical: "https://www.nettoyage-gouttieres-bruxelles.be/mentions-legales" },
   robots: { index: false, follow: true },
 };
@@ -69,52 +69,19 @@ export default function MentionsLegales() {
             </section>
 
             <section id="donnees-personnelles">
-              <h2 className="text-xl font-bold text-gray-900 mb-3">5. Protection des données personnelles (RGPD)</h2>
-              <p className="text-gray-600 leading-relaxed mb-3">
-                Conformément au Règlement Général sur la Protection des Données (RGPD) et à la loi
-                belge du 30 juillet 2018, vous disposez des droits suivants sur vos données personnelles :
-              </p>
-              <ul className="list-disc list-inside text-gray-600 space-y-1 mb-3">
-                <li>Droit d&apos;accès à vos données</li>
-                <li>Droit de rectification</li>
-                <li>Droit à l&apos;effacement (droit à l&apos;oubli)</li>
-                <li>Droit à la limitation du traitement</li>
-                <li>Droit à la portabilité</li>
-                <li>Droit d&apos;opposition</li>
-              </ul>
+              <h2 className="text-xl font-bold text-gray-900 mb-3">5. Protection des données personnelles et cookies</h2>
               <p className="text-gray-600 leading-relaxed">
-                Responsable du traitement : Ilias Dorhmi (HqDigital), à l&apos;adresse indiquée ci-dessus.
-                Les données saisies dans le formulaire (nom, téléphone, e-mail, commune, type d&apos;intervention, message) servent uniquement
-                à traiter votre demande de devis : avec votre accord, elles sont transmises à Bobex.com NV, qui les confie à des professionnels de votre région. Elles ne sont jamais vendues à des fins publicitaires. Elles ne sont transmises à une plateforme de mise en relation (Bobex.com NV) que si vous cochez la case prévue dans le formulaire, et uniquement pour recevoir un devis. Pour exercer vos droits, écrivez à :
-                ilias300@outlook.be
-              </p>
-              <p className="text-gray-600 leading-relaxed mt-3">
-                <strong>Transmission à une plateforme de mise en relation, uniquement avec votre accord :</strong> si vous cochez dans le formulaire la case « J&apos;accepte que ma demande soit transmise à Bobex.com NV… », votre demande est transmise à Bobex.com NV, et à personne d&apos;autre (détails dans la section « Demandes de devis : transmission à Bobex.com NV »). Case non cochée : rien n&apos;est transmis. Nous conservons la preuve de votre accord (texte
-                affiché, page, date et heure) et vous pouvez le retirer à tout moment à la même adresse.
+                Les données saisies dans le formulaire de devis, leur transmission à Bobex.com NV (uniquement avec votre
+                accord), leurs durées de conservation, la mesure d&apos;audience, les cookies et vos droits sont décrits
+                dans notre{" "}
+                <Link href="/confidentialite" className="font-semibold text-[#1A4731] underline hover:text-[#F97316]">politique de confidentialité</Link>.
+                Responsable du traitement : Ilias Dorhmi (HqDigital), à l&apos;adresse indiquée ci-dessus. Contact :
+                ilias300@outlook.be.
               </p>
             </section>
 
             <section>
-              <h2 className="text-xl font-bold text-gray-900 mb-3">6. Mesure d&apos;audience et cookies</h2>
-              <p className="text-gray-600 leading-relaxed mb-3">
-                <strong>Umami</strong> mesure la fréquentation (pages vues, clics sur les boutons d&apos;appel et
-                de devis) sans cookie et sans vous identifier.
-              </p>
-              <p className="text-gray-600 leading-relaxed mb-3">
-                <strong>Microsoft Clarity</strong> (Microsoft Ireland Operations Ltd) mesure les pages vues, les
-                clics et le défilement, et peut relire des sessions de navigation, les saisies dans les formulaires
-                étant masquées. Ses cookies ne sont déposés qu&apos;après votre accord dans le bandeau affiché lors de
-                la première visite ; sans accord, Clarity fonctionne sans cookie.
-              </p>
-              <p className="text-gray-600 leading-relaxed">
-                <strong>Google Analytics 4</strong> (Google Ireland Ltd), lorsqu&apos;il est activé sur le site, ne
-                dépose ses cookies qu&apos;après votre accord. Aucun cookie publicitaire n&apos;est utilisé. Vous
-                pouvez changer d&apos;avis en effaçant les données du site dans votre navigateur.
-              </p>
-            </section>
-
-            <section>
-              <h2 className="text-xl font-bold text-gray-900 mb-3">7. Responsabilité</h2>
+              <h2 className="text-xl font-bold text-gray-900 mb-3">6. Responsabilité</h2>
               <p className="text-gray-600 leading-relaxed">
                 Les informations fournies sur ce site sont données à titre indicatif. Les tarifs
                 mentionnés sont des fourchettes indicatives susceptibles de varier selon les
@@ -124,17 +91,15 @@ export default function MentionsLegales() {
             </section>
 
             <section>
-              <h2 className="text-xl font-bold text-gray-900 mb-3">8. Droit applicable</h2>
+              <h2 className="text-xl font-bold text-gray-900 mb-3">7. Droit applicable</h2>
               <p className="text-gray-600 leading-relaxed">
                 Les présentes mentions légales sont régies par le droit belge. En cas de litige,
                 les tribunaux compétents de l&apos;arrondissement judiciaire de Bruxelles seront seuls compétents.
               </p>
             </section>
 
-            <ViePriveeBobex />
-
             <section>
-              <h2 className="text-xl font-bold text-gray-900 mb-3">9. Contact</h2>
+              <h2 className="text-xl font-bold text-gray-900 mb-3">8. Contact</h2>
               <p className="text-gray-600 leading-relaxed">
                 Pour toute question relative à ces mentions légales ou à la protection de vos
                 données personnelles :<br />

@@ -101,7 +101,8 @@ export default function Contact() {
                   Pour en savoir plus sur ce site, consultez la page{" "}
                   <Link href="/a-propos" className="font-semibold text-[#1A4731] underline hover:text-[#F97316]">à propos</Link> ; les
                   informations légales figurent dans les{" "}
-                  <Link href="/mentions-legales" className="font-semibold text-[#1A4731] underline hover:text-[#F97316]">mentions légales</Link>.
+                  <Link href="/mentions-legales" className="font-semibold text-[#1A4731] underline hover:text-[#F97316]">mentions légales</Link> et la{" "}
+                  <Link href="/confidentialite" className="font-semibold text-[#1A4731] underline hover:text-[#F97316]">politique de confidentialité</Link>.
                 </p>
               </div>
             </div>

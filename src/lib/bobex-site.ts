@@ -44,8 +44,8 @@ const CFG: { site: string; accent: string; besoins: Besoin[]; politiqueBobex: { 
     "nl": "https://www.bobex.be/nl-be/privacybeleid/"
   },
   "viePrivee": {
-    "fr": "/mentions-legales",
-    "nl": "/mentions-legales"
+    "fr": "/confidentialite",
+    "nl": "/confidentialite"
   }
 };
 export default CFG;
