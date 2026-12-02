@@ -85,17 +85,11 @@ export default function MentionsLegales() {
               <p className="text-gray-600 leading-relaxed">
                 Responsable du traitement : Ilias Dorhmi (HqDigital), à l&apos;adresse indiquée ci-dessus.
                 Les données saisies dans le formulaire (nom, téléphone, e-mail, commune, type d&apos;intervention, message) servent uniquement
-                à traiter votre demande de devis : elles sont transmises au professionnel indépendant qui
-                intervient dans votre commune. Elles ne sont jamais vendues à des fins publicitaires. Elles ne sont transmises à une plateforme de mise en relation (par ex. Solvari ou LeadsConnect) que si vous cochez la case prévue dans le formulaire, et uniquement pour recevoir un devis. Pour exercer vos droits, écrivez à :
+                à traiter votre demande de devis : avec votre accord, elles sont transmises à Bobex.com NV, qui les confie à des professionnels de votre région. Elles ne sont jamais vendues à des fins publicitaires. Elles ne sont transmises à une plateforme de mise en relation (Bobex.com NV) que si vous cochez la case prévue dans le formulaire, et uniquement pour recevoir un devis. Pour exercer vos droits, écrivez à :
                 ilias300@outlook.be
               </p>
               <p className="text-gray-600 leading-relaxed mt-3">
-                <strong>Transmission à une plateforme de mise en relation, uniquement avec votre accord :</strong> si vous cochez dans le formulaire la case «&nbsp;J&apos;accepte que ma demande
-                soit transmise à un partenaire professionnel (par ex. Solvari) pour recevoir un devis&nbsp;», votre demande
-                (coordonnées, commune, description) peut être transmise à une plateforme de mise en relation avec des
-                professionnels : Solvari SA/BV (BCE 0681.537.836) ou LeadsConnect (BCE 1016.721.633). Cette transmission
-                sert uniquement à vous faire recevoir des devis ; vos données ne sont utilisées à aucune autre fin. Case non
-                cochée : rien n&apos;est transmis à ces plateformes. Nous conservons la preuve de votre accord (texte
+                <strong>Transmission à une plateforme de mise en relation, uniquement avec votre accord :</strong> si vous cochez dans le formulaire la case « J&apos;accepte que ma demande soit transmise à Bobex.com NV… », votre demande est transmise à Bobex.com NV, et à personne d&apos;autre (détails dans la section « Demandes de devis : transmission à Bobex.com NV »). Case non cochée : rien n&apos;est transmis. Nous conservons la preuve de votre accord (texte
                 affiché, page, date et heure) et vous pouvez le retirer à tout moment à la même adresse.
               </p>
             </section>
