@@ -41,7 +41,7 @@ export default function MentionsLegales() {
             <section>
               <h2 className="text-xl font-bold text-gray-900 mb-3">2. Hébergement du site</h2>
               <p className="text-gray-600 leading-relaxed">
-                Ce site est hébergé par Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis.
+                Ce site est hébergé par Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis.
               </p>
             </section>
 

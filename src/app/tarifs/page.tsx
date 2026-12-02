@@ -431,7 +431,7 @@ export default function Tarifs() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white">
           <h2 className="text-2xl font-bold mb-3">Votre devis — toujours gratuit</h2>
           <p className="text-green-200 mb-8 max-w-xl mx-auto">
-            Appelez-nous ou remplissez le formulaire. Un professionnel indépendant vous rappelle avec un prix précis, adapté à votre maison.
+            Remplissez le formulaire : des professionnels de votre région vous contactent avec un prix précis, adapté à votre maison.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <DevisCta className="flex items-center justify-center gap-2 bg-[#F97316] hover:bg-orange-500 text-white font-bold px-7 py-3.5 rounded-xl transition-colors" />

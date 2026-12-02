@@ -7,7 +7,7 @@ import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import CFG from "@/lib/bobex-site";
 import { QUESTIONS, type Question } from "@/lib/bobex-questions";
-import st from "./DevisBobex.module.css";
+import st from "./Devis.module.css";
 
 type L = "fr" | "nl";
 export const POLITIQUE_VERSION = "2026-12-02";
@@ -26,7 +26,7 @@ const T = {
       besoin: "Choisissez une réponse ci-dessus.", cp: "Le code postal a 4 chiffres. Exemple : 1050.", zone: "Nous couvrons seulement Bruxelles et la Wallonie.",
       commune: "Il manque le nom de votre commune.", tel: "Il manque des chiffres au numéro de téléphone. Exemple : 0470 12 34 56.", prenom: "Il manque votre prénom.", nom: "Il manque votre nom de famille.",
       email: "L'adresse e-mail est incomplète. Elle doit contenir @ et un point. Exemple : marie.dupont@gmail.com.", adresse: "Il manque votre rue et votre numéro.", adresseNum: "Il manque le numéro de la maison.", desc: "Écrivez au moins une phrase courte (10 lettres minimum).",
-      consent: "Cochez cette case : sans votre accord, nous ne pouvons pas envoyer votre demande.", q: "Choisissez une réponse. Si vous hésitez, prenez « Je ne sais pas ».", serveur: "L'envoi n'a pas marché. Rien n'est effacé : appuyez à nouveau sur le bouton dans un instant.",
+      consent: "Cochez cette case : sans votre accord, nous ne pouvons pas envoyer votre demande.", q: "Choisissez une réponse. Si vous hésitez, prenez « Je ne sais pas ».", q2: "Choisissez une réponse.", telVide: "Il manque votre numéro de téléphone. Exemple : 0470 12 34 56.", serveur: "L'envoi n'a pas marché. Rien n'est effacé : appuyez à nouveau sur le bouton dans un instant.",
     },
     aide: { cp: "Exemple : 1050 (4 chiffres)", tel: "Exemple : 0470 12 34 56", email: "Exemple : marie.dupont@gmail.com", adresse: "Exemple : Rue de la Loi 16", desc: "Exemple : Taches noires au plafond de la salle de bain." },
     suggestion: "Vouliez-vous dire", merciT: "Merci. Votre demande est bien envoyée.", merci: [
@@ -49,7 +49,7 @@ const T = {
       besoin: "Kies hierboven een antwoord.", cp: "De postcode heeft 4 cijfers. Voorbeeld: 1050.", zone: "Wij werken enkel in Brussel en Wallonië.",
       commune: "De naam van uw gemeente ontbreekt.", tel: "Er ontbreken cijfers in het telefoonnummer. Voorbeeld: 0470 12 34 56.", prenom: "Uw voornaam ontbreekt.", nom: "Uw familienaam ontbreekt.",
       email: "Het e-mailadres is onvolledig. Het moet @ en een punt bevatten. Voorbeeld: marie.peeters@gmail.com.", adresse: "Uw straat en huisnummer ontbreken.", adresseNum: "Het huisnummer ontbreekt.", desc: "Schrijf minstens één korte zin (minimum 10 letters).",
-      consent: "Vink dit vakje aan: zonder uw akkoord kunnen wij uw aanvraag niet versturen.", q: "Kies een antwoord. Twijfelt u, kies dan « Ik weet het niet ».", serveur: "Verzenden is niet gelukt. Er is niets gewist: druk zo dadelijk opnieuw op de knop.",
+      consent: "Vink dit vakje aan: zonder uw akkoord kunnen wij uw aanvraag niet versturen.", q: "Kies een antwoord. Twijfelt u, kies dan « Ik weet het niet ».", q2: "Kies een antwoord.", telVide: "Uw telefoonnummer ontbreekt. Voorbeeld: 0470 12 34 56.", serveur: "Verzenden is niet gelukt. Er is niets gewist: druk zo dadelijk opnieuw op de knop.",
     },
     aide: { cp: "Voorbeeld: 1050 (4 cijfers)", tel: "Voorbeeld: 0470 12 34 56", email: "Voorbeeld: marie.peeters@gmail.com", adresse: "Voorbeeld: Wetstraat 16", desc: "Voorbeeld: Zwarte vlekken op het plafond van de badkamer." },
     suggestion: "Bedoelde u", merciT: "Bedankt. Uw aanvraag is verstuurd.", merci: [
@@ -133,14 +133,14 @@ export default function DevisBobex({ locale, compact = false, id, secours = fals
     besoin: !s.besoin ? t.err.besoin : "",
     cp: !/^\d{4}$/.test(s.cp) ? t.err.cp : !enZone(s.cp) ? t.err.zone : "",
     commune: /^\d{4}$/.test(s.cp) && enZone(s.cp) && s.commune.trim().length < 2 ? t.err.commune : "",
-    tel: !telBelge(s.tel) ? t.err.tel : "",
+    tel: !s.tel.trim() ? t.err.telVide : !telBelge(s.tel) ? t.err.tel : "",
   };
   const repDe = (q: Question) => s.rep[q.champ] ?? (q.def ? [q.def] : []);
   const e2: Record<string, string> = {
     prenom: s.prenom.trim().length < 2 ? t.err.prenom : "", nom: s.nom.trim().length < 2 ? t.err.nom : "",
     email: !emailOk(s.email) ? t.err.email : "", adresse: s.adresse.trim().length < 4 ? t.err.adresse : !/\d/.test(s.adresse) ? t.err.adresseNum : "",
   };
-  for (const q of questions) e2["q_" + q.champ] = repDe(q).length ? "" : t.err.q;
+  for (const q of questions) e2["q_" + q.champ] = repDe(q).length ? "" : q.def ? t.err.q : t.err.q2;
   e2.desc = s.desc.trim().length < 10 ? t.err.desc : "";
   e2.consent = !s.consent ? t.err.consent : "";
   const err = { ...e1, ...e2 };
@@ -238,7 +238,7 @@ export default function DevisBobex({ locale, compact = false, id, secours = fals
           <p className={st.note}><strong>{t.merciTel}</strong></p>
         </div>
       ) : s.etape === 1 ? (
-        <form noValidate onSubmit={(e) => { e.preventDefault(); etape2(); }} aria-label={t.etape(1)}>
+        <form key="etape1" noValidate onSubmit={(e) => { e.preventDefault(); etape2(); }} aria-label={t.etape(1)}>
           {bar(1)}
           {cartes("besoin", t.besoin, CFG.besoins.map((b) => ({ v: b.id, l: b[lang] })), (v) => s.besoin === v, (v) => maj({ besoin: v }))}
           <div className={st.f} data-k="cp">
@@ -267,7 +267,7 @@ export default function DevisBobex({ locale, compact = false, id, secours = fals
           {rassure}
         </form>
       ) : (
-        <form noValidate onSubmit={(e) => { e.preventDefault(); envoyer(); }} aria-label={t.etape(2)}>
+        <form key="etape2" noValidate onSubmit={(e) => { e.preventDefault(); envoyer(); }} aria-label={t.etape(2)}>
           {bar(2)}
           <button type="button" className={st.retour} onClick={() => { maj({ etape: 1 }); setTimeout(haut, 30); }}>{t.retour}</button>
           <h2 className={st.h} tabIndex={-1} data-titre="">{t.titre2}</h2>

@@ -195,15 +195,4 @@ export const QUESTIONS: Record<string, Question[]> = {
     { champ: "XML_extra_radio3", fr: "Quand voulez-vous assainir la citerne?", nl: "Wanneer wilt u de tank saneren?", choix: quand3("Dès que possible", "Dans un délai de 2 à 4 mois", "Dans un délai de 5 à 7 mois", "Zo snel mogelijk", "Binnen 2 tot 4 maanden", "Binnen 5 tot 7 maanden") },
   ],
   // Citerne de gaz
-  "100039": [
-    { champ: "XML_extra_radio", fr: "Désirez-vous une nouvelle installation ou un remplacement?", nl: "Nieuwe installatie of vervanging?", choix: [
-      { v: "1", fr: "Nouvelle installation citerne de gaz", nl: "Nieuwe gastank" }, { v: "2", fr: "Remplacer une citerne de gaz existante", nl: "Bestaande gastank vervangen" },
-    ] },
-    { champ: "XML_extra_radio2", fr: "Où voulez-vous installer votre citerne de gaz?", nl: "Waar wilt u de gastank?", def: "3", choix: [
-      { v: "1", fr: "Citerne enterrée", nl: "Ingegraven tank" }, { v: "2", fr: "Citerne apparente", nl: "Bovengrondse tank" }, { v: "3", fr: "Je ne sais pas / Conseillez-moi", nl: "Ik weet het niet / Adviseer mij" },
-    ] },
-    { champ: "XML_extra_radio3", fr: "A quel moment préférez-vous faire rendez-vous avec un conseiller?", nl: "Wanneer past een afspraak met een adviseur?", choix: [
-      { v: "1", fr: "09:00-12:30h", nl: "09:00-12:30 u" }, { v: "2", fr: "12:30-17:00h", nl: "12:30-17:00 u" }, { v: "3", fr: "Après 17:00h", nl: "Na 17:00 u" }, { v: "4", fr: "Autre moment, à convenir", nl: "Ander moment, af te spreken" },
-    ] },
-  ],
 };

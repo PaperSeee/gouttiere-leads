@@ -24,7 +24,7 @@ export default function NotFound() {
         <p className="text-sm font-bold uppercase tracking-wide text-[#F97316]">Erreur 404</p>
         <h1 className="mt-2 text-3xl sm:text-4xl font-extrabold text-[#133826]">Cette page n&apos;existe pas ou a été déplacée</h1>
         <p className="mt-4 text-gray-600">
-          Vos gouttières, elles, n&apos;attendent pas. Appelez-nous directement ou reprenez depuis l&apos;une de ces pages.
+          Vos gouttières, elles, n&apos;attendent pas. Demandez vos devis gratuits ou reprenez depuis l&apos;une de ces pages.
         </p>
         <DevisCta className="mt-7 inline-flex items-center gap-2 rounded-xl bg-[#F97316] px-6 py-3.5 font-extrabold text-white hover:bg-[#EA580C]" />
         <ul className="mt-10 grid gap-2 sm:grid-cols-2 text-left">

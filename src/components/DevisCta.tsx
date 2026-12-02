@@ -5,7 +5,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import CFG from "@/lib/bobex-site";
-import st from "./DevisBobex.module.css";
+import st from "./Devis.module.css";
 
 const nlDe = (p: string | null) => !!p && /^\/nl(\/|$)/.test(p);
 export const LIBELLE = { fr: "Recevoir mes devis gratuits", nl: "Mijn gratis offertes ontvangen" };

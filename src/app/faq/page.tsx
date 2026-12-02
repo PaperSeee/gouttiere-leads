@@ -159,8 +159,7 @@ export default function FAQ() {
           <div className="mt-12 bg-[#1A4731] text-white rounded-2xl p-8 text-center">
             <h2 className="text-xl font-bold mb-3">Vous n&apos;avez pas trouvé votre réponse ?</h2>
             <p className="text-gray-300 mb-6">
-              Appelez-nous directement ou envoyez-nous un message. Nous répondons dans l&apos;heure
-              en heures ouvrables.
+              Faites une demande de devis gratuite : des professionnels de votre région vous répondent.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <DevisCta className="flex items-center justify-center gap-2 bg-[#F97316] text-white font-bold px-6 py-3 rounded-xl hover:bg-orange-500 transition-colors" />

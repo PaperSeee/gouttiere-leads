@@ -440,9 +440,8 @@ export default function HomePage() {
             <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#F97316]">Devis gratuit</p>
             <h2 className="mt-2 text-3xl font-extrabold text-[#133826] md:text-4xl">Recevez votre prix</h2>
             <p className="mt-4 text-lg text-gray-600">
-              Remplissez le formulaire ou appelez directement le{" "}
-              <DevisCta className="font-bold text-[#133826] underline decoration-[#F97316]" />.
-              Un professionnel indépendant vous rappelle pour fixer le prix.
+              Remplissez le formulaire de demande de devis. Un conseiller vous rappelle sous 48 heures ouvrables,
+              puis des professionnels de votre région vous contactent pour fixer le prix.
             </p>
             <ul className="mt-6 space-y-2.5">
               {["Prix annoncé avant l'intervention", "Aucun engagement", "Intervention au jour convenu"].map((c) => (

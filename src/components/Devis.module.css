@@ -1,6 +1,6 @@
 /* Formulaire de devis en 2 étapes (DevisBobex.tsx) — pensé pour des visiteurs âgés : texte 18 px, labels 18 px au-dessus
    du champ, une question par ligne, boutons ≥ 52 px, contraste ≥ 7:1 pour le texte, focus visible, aucune animation. */
-.box { --bx-a: #1d4ed8; background: #fff; color: #111827; border: 2px solid #d1d5db; border-radius: 14px; padding: 20px; text-align: left; font-size: 18px; line-height: 1.5; scroll-margin-top: 90px; max-width: 640px; margin-left: auto; margin-right: auto; width: 100%; box-sizing: border-box; }
+.box { --bx-a: #1d4ed8; background: #fff; color: #111827; border: 2px solid #d1d5db; border-radius: 14px; padding: 20px; text-align: left; font-size: 18px; line-height: 1.5; scroll-margin-top: 120px; max-width: 640px; margin-left: auto; margin-right: auto; width: 100%; box-sizing: border-box; }
 .box *, .box *::before, .box *::after { box-sizing: border-box; }
 .compact { padding: 16px; }
 .box form { display: grid; gap: 22px; margin: 0; }
