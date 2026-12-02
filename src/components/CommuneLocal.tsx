@@ -51,7 +51,10 @@ export function CommuneQuickLinks({ slug }: { slug: string }) {
       Avant de demander un devis à {c.name}, voyez les{" "}
       <Link href="/tarifs" className={l}>prix du nettoyage de gouttières</Link>, ce que comprend un{" "}
       <Link href="/services/nettoyage-gouttieres" className={l}>nettoyage complet</Link> et, pour les façades à corniche, le{" "}
-      <Link href="/services/nettoyage-corniche" className={l}>nettoyage de corniche</Link>.
+      <Link href="/services/nettoyage-corniche" className={l}>nettoyage de corniche</Link>.{" "}
+      Toiture verdie à {c.name} ? Le{" "}
+      <Link href="/services/demoussage-toiture" className={l}>démoussage de toiture</Link> se combine avec le nettoyage des gouttières : précisez-le dans votre{" "}
+      <a href="#devis" className={l}>demande de devis</a>.
     </p>
   );
 }

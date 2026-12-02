@@ -11,16 +11,16 @@ import GutterIllustration from "@/components/GutterIllustration";
 import { avecOg } from "@/lib/og";
 
 export const metadata: Metadata = avecOg({
-  title: { absolute: "Nettoyage de gouttières à Bruxelles dès 80 € — devis gratuit" },
+  title: { absolute: "Nettoyage et entretien de gouttières à Bruxelles dès 80 €" },
   description:
-    "Nettoyage et entretien de gouttières à Bruxelles : chéneau et descentes vidés, écoulement testé, 19 communes. Devis gratuit, prix annoncé avant les travaux.",
+    "Nettoyage et entretien de gouttières, corniches et descentes dans les 19 communes de Bruxelles. Dès 80 €, prix annoncé avant les travaux. Devis gratuit.",
   keywords: ["nettoyage gouttières Bruxelles", "débouchage gouttières urgence Bruxelles", "réparation gouttières Bruxelles", "démoussage toiture Bruxelles", "gouttières bouchées intervention rapide"],
   alternates: {
     canonical: "https://www.nettoyage-gouttieres-bruxelles.be/",
   },
   openGraph: {
-    title: "Nettoyage de gouttières à Bruxelles dès 80 € — devis gratuit",
-    description: "Nettoyage de gouttières à Bruxelles dès 80 € : descentes débouchées, écoulement testé. Devis gratuit, prix annoncé avant l'intervention.",
+    title: "Nettoyage et entretien de gouttières à Bruxelles dès 80 €",
+    description: "Nettoyage et entretien de gouttières, corniches et descentes dans les 19 communes de Bruxelles. Dès 80 €, prix annoncé avant les travaux. Devis gratuit.",
     url: "https://www.nettoyage-gouttieres-bruxelles.be/",
     type: "website",
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Nettoyage Gouttières Bruxelles" }],
@@ -166,7 +166,7 @@ const risks = [
 ];
 
 const steps = [
-  { t: "Vous nous contactez", d: "Par téléphone ou via le formulaire : longueur approximative, hauteur, urgence." },
+  { t: "Vous nous contactez", d: "Via le formulaire : longueur approximative, hauteur, urgence." },
   { t: "Devis gratuit, prix annoncé", d: "Un conseiller vous rappelle, puis des professionnels de votre région vous contactent et vous annoncent leur prix avant l'intervention, sans engagement." },
   { t: "Intervention au jour convenu", d: "Gouttières et descentes nettoyées, écoulement vérifié avant de partir." },
 ];
@@ -240,7 +240,7 @@ export default function HomePage() {
           {[
             { icon: Shield, t: "Mise en relation gratuite", d: "Aucun frais pour la demande de devis" },
             { icon: Euro, t: "Devis gratuit", d: "Sans engagement, prix annoncé avant l'intervention" },
-            { icon: Clock, t: "Délai annoncé au téléphone", d: "Selon la saison et l'urgence" },
+            { icon: Clock, t: "Délai annoncé par le professionnel", d: "Selon la saison et l'urgence" },
             { icon: ThumbsUp, t: "Écoulement vérifié", d: "Test d'écoulement avant de partir" },
           ].map(({ icon: Icon, t, d }) => (
             <div key={t} className="flex gap-3">

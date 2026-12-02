@@ -9,14 +9,14 @@ import { avecOg } from "@/lib/og";
 import ServicesLinks from "@/components/ServicesLinks";
 
 export const metadata: Metadata = avecOg({
-  title: { absolute: "Prix nettoyage gouttière à Bruxelles : 80 à 150 € indicatifs" },
+  title: { absolute: "Prix nettoyage gouttière et corniche à Bruxelles dès 80 €" },
   description:
-    "Prix du nettoyage de gouttières à Bruxelles : 80 à 150 € pour une maison, descentes comprises. Débouchage dès 120 €, démoussage 8 à 20 €/m². Devis gratuit.",
+    "Nettoyage gouttières 80 à 150 €, corniche dès 80 €, débouchage dès 120 €, démoussage 8 à 20 €/m². Devis gratuit à Bruxelles.",
   keywords: ["prix nettoyage gouttières Bruxelles", "tarifs débouchage gouttières", "coût réparation gouttières Bruxelles", "devis gouttières Bruxelles 2026", "tarif démoussage toiture Bruxelles"],
   alternates: { canonical: "https://www.nettoyage-gouttieres-bruxelles.be/tarifs" },
   openGraph: {
-    title: "Tarifs Nettoyage Gouttières Bruxelles — Prix 2026",
-    description: "Nettoyage dès 80€, débouchage dès 120€, démoussage 8–20€/m². Devis gratuit, prix annoncé avant l'intervention.",
+    title: "Prix nettoyage gouttière et corniche à Bruxelles dès 80 €",
+    description: "Nettoyage gouttières 80 à 150 €, corniche dès 80 €, débouchage dès 120 €, démoussage 8 à 20 €/m². Devis gratuit à Bruxelles.",
     url: "https://www.nettoyage-gouttieres-bruxelles.be/tarifs",
     type: "website",
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Tarifs nettoyage gouttières Bruxelles 2026" }],
@@ -136,7 +136,11 @@ const tarifsDemoussage = [
 const faqTarifs = [
   {
     q: "Le déplacement est-il facturé en plus ?",
-    a: "Le déplacement pour le devis est en général gratuit : le professionnel indépendant vous le confirme au téléphone avant de venir.",
+    a: "Le déplacement pour le devis est en général gratuit : le professionnel indépendant vous le confirme avant de venir, et le prix du nettoyage est annoncé avant l'intervention.",
+  },
+  {
+    q: "Combien coûte le nettoyage d'une corniche à Bruxelles ?",
+    a: "À Bruxelles, le nettoyage d'une corniche coûte en général 80 – 100€ pour une maison 2 façades à accès normal, 90 – 130€ pour une maison mitoyenne à accès difficile et 100 – 150€ pour une maison 3–4 façades. Ces montants sont indicatifs : le professionnel annonce le prix exact dans son devis gratuit.",
   },
   {
     q: "Y a-t-il des frais cachés après l'intervention ?",
@@ -156,7 +160,7 @@ const faqTarifs = [
   },
   {
     q: "Le paiement s'effectue comment ?",
-    a: "Paiement à l'issue de l'intervention, par virement bancaire ou en espèces. Une facture TVA est systématiquement fournie. Pour les copropriétés et syndics, nous acceptons le paiement à 30 jours sur facture.",
+    a: "Paiement à l'issue de l'intervention, par virement bancaire ou en espèces. Une facture TVA est systématiquement fournie. Pour les copropriétés et syndics, un paiement à 30 jours sur facture peut être convenu avec le professionnel.",
   },
 ];
 
@@ -261,7 +265,7 @@ export default function Tarifs() {
             <AlertTriangle size={22} className="text-red-500 flex-shrink-0 mt-0.5" />
             <div>
               <h2 className="text-2xl font-bold text-gray-900 mb-1">Débouchage d&apos;urgence</h2>
-              <p className="text-gray-500 text-sm">Délai annoncé au téléphone selon la disponibilité. Haute pression + test écoulement inclus.</p>
+              <p className="text-gray-500 text-sm">Délai annoncé par le professionnel selon sa disponibilité. Haute pression et contrôle de l'écoulement inclus.</p>
             </div>
           </div>
           <div className="space-y-3 mb-4">

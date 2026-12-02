@@ -11,14 +11,14 @@ import { localFaqs, localFaqSchema, getCommune } from "@/lib/communes"
 import { avecOg } from "@/lib/og";
 
 export const metadata: Metadata = avecOg({
-  title: { absolute: "Nettoyage de gouttières à Etterbeek dès 80 €" },
+  title: { absolute: "Gouttières et démoussage de toiture à Etterbeek : devis" },
   description:
-    "Nettoyage de gouttières à Etterbeek dès 80 € : maisons divisées en appartements, toits plats, copropriétés. Devis gratuit, prix annoncé avant l'intervention.",
+    "Nettoyage des gouttières et démoussage de toiture à Etterbeek : maisons mitoyennes, immeubles, rues arborées. Devis gratuit, prix annoncé à l'avance.",
   alternates: { canonical: "https://www.nettoyage-gouttieres-bruxelles.be/communes/etterbeek" },
-  keywords: ["nettoyage gouttières Etterbeek", "débouchage gouttières Etterbeek", "gouttières bouchées Etterbeek", "prix nettoyage gouttières Etterbeek"],
+  keywords: ["nettoyage gouttières Etterbeek", "démoussage toiture Etterbeek", "débouchage gouttières Etterbeek", "gouttières bouchées Etterbeek", "prix nettoyage gouttières Etterbeek"],
   openGraph: {
-    title: "Nettoyage Gouttières Etterbeek — Devis Gratuit",
-    description: "Nettoyage de gouttières à Etterbeek : chéneaux et descentes vidés, écoulement testé. Devis gratuit, prix annoncé avant l'intervention.",
+    title: "Gouttières et démoussage de toiture à Etterbeek : devis",
+    description: "Nettoyage des gouttières et démoussage de toiture à Etterbeek : maisons mitoyennes, immeubles, rues arborées. Devis gratuit, prix annoncé à l'avance.",
     url: "https://www.nettoyage-gouttieres-bruxelles.be/communes/etterbeek",
     type: "website",
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Nettoyage gouttières Etterbeek" }],
@@ -51,7 +51,7 @@ export default function EtterbeekPage() {
                 <span>Commune d&apos;Etterbeek · Centre-Bruxelles</span>
               </div>
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-gray-900 leading-tight mb-5">
-                Nettoyage de gouttières à <span className="text-[#1A4731]">Etterbeek</span>
+                Gouttières et démoussage de toiture à <span className="text-[#1A4731]">Etterbeek</span>
               </h1>
               <p className="text-gray-600 text-lg leading-relaxed mb-7 max-w-xl">
                 {getCommune("etterbeek").answer}

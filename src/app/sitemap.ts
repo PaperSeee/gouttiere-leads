@@ -13,9 +13,9 @@ const BASE_URL = "https://www.nettoyage-gouttieres-bruxelles.be";
  */
 // Dates recalées le 25/11/2026 sur le dernier commit de texte (hors correctifs Open Graph du 22/11).
 const LAST_MODIFIED: Record<string, string> = {
-  "": "2026-11-11",
+  "": "2026-12-02",
   "/types-gouttieres": "2026-10-13",
-  "/tarifs": "2026-11-11",
+  "/tarifs": "2026-12-02",
   "/faq": "2026-10-13",
   "/contact": "2026-10-13",
   "/a-propos": "2026-10-13",
@@ -35,7 +35,7 @@ const LAST_MODIFIED: Record<string, string> = {
 /** Pages commune : date propre aux communes retravaillées, défaut pour les autres. */
 // Les 19 pages commune ont été modifiées le 2026-10-13 (promesses retirées, liens tarifs/services sous les boutons).
 const COMMUNE_LAST_MODIFIED: Record<string, string> = {};
-const COMMUNE_DEFAULT_LAST_MODIFIED = "2026-10-13";
+const COMMUNE_DEFAULT_LAST_MODIFIED = "2026-12-02";
 
 /**
  * Articles de blog : date de dernière modification réelle (même valeur que
