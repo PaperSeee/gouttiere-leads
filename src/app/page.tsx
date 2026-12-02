@@ -454,7 +454,8 @@ export default function HomePage() {
             <TrustNote className="mt-6" />
           </div>
           <div className="rounded-3xl bg-white p-6 shadow-xl ring-1 ring-gray-200/70 sm:p-8">
-            <ContactForm />
+            {/* 02/12 nuit : plus de 2e formulaire (doublon de celui du haut de page) ; ce bouton remonte au formulaire du haut. */}
+            <DevisCta className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#F97316] px-7 py-4 text-lg font-extrabold text-white transition-colors hover:bg-[#EA580C]" />
           </div>
         </div>
       </section>
