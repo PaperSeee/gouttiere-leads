@@ -1,3 +1,4 @@
+import DevisCta from "@/components/DevisCta";
 import Link from "next/link";
 import Logo from "./Logo";
 import { Phone, Mail, MapPin, Shield, Award, Clock, Droplets } from "lucide-react";
@@ -74,9 +75,7 @@ export default function Footer() {
               </div>
               <div className="flex items-center gap-2">
                 <Phone size={16} className="text-accent flex-shrink-0" />
-                <a href="tel:0451053370" className="hover:text-white transition-colors">
-                  0451 05 33 70
-                </a>
+                <DevisCta className="hover:text-white transition-colors" />
               </div>
               <div className="flex items-center gap-2">
                 <Mail size={16} className="text-accent flex-shrink-0" />

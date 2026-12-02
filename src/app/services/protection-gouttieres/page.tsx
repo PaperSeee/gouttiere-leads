@@ -1,6 +1,7 @@
+import DevisCta from "@/components/DevisCta";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Phone, CheckCircle, ArrowRight, Shield, Clock, Leaf } from "lucide-react";
+import { CheckCircle, ArrowRight, Shield, Clock, Leaf } from "lucide-react";
 import Breadcrumb from "@/components/Breadcrumb";
 import ContactForm from "@/components/ContactForm";
 import ServiceGuides from "@/components/ServiceGuides";
@@ -92,9 +93,7 @@ export default function ProtectionGouttieres() {
               Une protection anti-feuilles — grille, brosse ou filet — retient les feuilles au-dessus ou à l&apos;intérieur de la gouttière et permet d&apos;espacer les nettoyages, sans les supprimer : débris fins et mousses passent ou s&apos;accumulent sur la protection. Elle se justifie surtout sous de grands arbres ; le système adapté est choisi lors d&apos;un devis gratuit, dans les 19 communes.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <a href="tel:0451053370" className="flex items-center justify-center gap-2 bg-[#F97316] hover:bg-orange-500 text-white font-bold px-6 py-3 rounded-xl transition-colors">
-                <Phone size={18} /> 0451 05 33 70
-              </a>
+              <DevisCta className="flex items-center justify-center gap-2 bg-[#F97316] hover:bg-orange-500 text-white font-bold px-6 py-3 rounded-xl transition-colors" />
               <a href="#devis" className="flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white font-bold px-6 py-3 rounded-xl transition-colors">
                 Devis gratuit <ArrowRight size={18} />
               </a>
@@ -178,9 +177,7 @@ export default function ProtectionGouttieres() {
                   Le tarif dépend du système choisi et du linéaire de gouttières à équiper. Diagnostic et
                   devis gratuits, sans engagement.
                 </p>
-                <a href="tel:0451053370" className="flex items-center justify-center gap-2 bg-[#F97316] text-white font-bold px-4 py-3 rounded-lg w-full hover:bg-orange-500 transition-colors">
-                  <Phone size={16} /> 0451 05 33 70
-                </a>
+                <DevisCta className="flex items-center justify-center gap-2 bg-[#F97316] text-white font-bold px-4 py-3 rounded-lg w-full hover:bg-orange-500 transition-colors" />
               </div>
 
               <div className="bg-gray-50 rounded-2xl p-6">

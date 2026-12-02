@@ -1,3 +1,4 @@
+import DevisCta from "@/components/DevisCta";
 import type { Metadata } from "next"
 import Link from "next/link"
 import GutterIllustration from "@/components/GutterIllustration"
@@ -61,13 +62,7 @@ export default function UcclePage() {
                 {getCommune("uccle").answer}
               </p>
               <div className="flex flex-wrap gap-3">
-                <a
-                  href="tel:0451053370"
-                  className="inline-flex items-center gap-2 bg-[#F97316] hover:bg-orange-500 text-white font-bold px-6 py-3.5 rounded-xl transition-colors shadow-md shadow-orange-100"
-                >
-                  <Phone size={18} />
-                  0451 05 33 70
-                </a>
+                <DevisCta className="inline-flex items-center gap-2 bg-[#F97316] hover:bg-orange-500 text-white font-bold px-6 py-3.5 rounded-xl transition-colors shadow-md shadow-orange-100" />
                 <a
                   href="#devis"
                   className="inline-flex items-center gap-2 border-2 border-gray-200 hover:border-[#1A4731] text-gray-700 hover:text-[#1A4731] font-semibold px-6 py-3.5 rounded-xl transition-colors"
@@ -267,7 +262,7 @@ export default function UcclePage() {
             <h2 className="text-2xl font-bold text-gray-900 mb-2">Devis gratuit pour Uccle</h2>
             <p className="text-gray-500 text-sm">
               Devis gratuit et sans engagement · ou appelez le{" "}
-              <a href="tel:0451053370" className="font-bold text-[#1A4731] hover:text-[#F97316]">0451 05 33 70</a>
+              <DevisCta className="font-bold text-[#1A4731] hover:text-[#F97316]" />
             </p>
           </div>
           <div className="bg-gray-50 border border-gray-200 rounded-2xl p-6 sm:p-8">

@@ -1,6 +1,7 @@
+import DevisCta from "@/components/DevisCta";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Phone } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Breadcrumb from "@/components/Breadcrumb";
 import { avecOg } from "@/lib/og";
 
@@ -33,9 +34,7 @@ export default function ServicesPage() {
             Du nettoyage annuel au remplacement d&apos;un chéneau en zinc, tous nos services sont proposés sur devis gratuit,
             avec un prix annoncé avant l&apos;intervention, dans les 19 communes de la Région bruxelloise.
           </p>
-          <a href="tel:0451053370" className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#F97316] px-6 py-3.5 font-bold text-white hover:bg-orange-500">
-            <Phone size={18} /> 0451 05 33 70
-          </a>
+          <DevisCta className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#F97316] px-6 py-3.5 font-bold text-white hover:bg-orange-500" />
         </div>
       </section>
       <section className="py-14 bg-white">

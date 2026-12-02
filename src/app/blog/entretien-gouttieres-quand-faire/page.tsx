@@ -1,3 +1,4 @@
+import DevisCta from "@/components/DevisCta";
 import type { Metadata } from "next"
 import Link from "next/link"
 import { Phone, ArrowRight, CheckCircle, Calendar, Clock, Tag, AlertTriangle } from "lucide-react"
@@ -396,13 +397,7 @@ export default function BlogEntretienGouttieresMomentPage() {
                 <h3 className="text-xl font-bold mb-2">Planifiez votre entretien maintenant</h3>
                 <p className="text-gray-300 text-sm">Devis gratuit · Prix annoncé avant l'intervention · 19 communes de Bruxelles</p>
               </div>
-              <a
-                href="tel:0451053370"
-                className="flex items-center gap-2 bg-[#F97316] hover:bg-orange-500 text-white font-bold px-5 py-3 rounded-xl whitespace-nowrap transition-colors"
-              >
-                <Phone size={18} />
-                0451 05 33 70
-              </a>
+              <DevisCta className="flex items-center gap-2 bg-[#F97316] hover:bg-orange-500 text-white font-bold px-5 py-3 rounded-xl whitespace-nowrap transition-colors" />
             </div>
           </div>
         </div>
@@ -432,9 +427,7 @@ export default function BlogEntretienGouttieresMomentPage() {
               </div>
               <div className="mt-6 p-4 bg-[#1A4731] rounded-xl">
                 <p className="text-white font-semibold mb-1 text-sm">Appel direct</p>
-                <a href="tel:0451053370" className="flex items-center gap-2 text-[#F97316] font-bold text-lg hover:text-orange-400 transition-colors">
-                  <Phone size={20} />0451 05 33 70
-                </a>
+                <DevisCta className="flex items-center gap-2 text-[#F97316] font-bold text-lg hover:text-orange-400 transition-colors" />
                 <p className="text-gray-400 text-xs mt-1">Lun–Ven 7h30–18h | Sam 8h–14h</p>
               </div>
             </div>

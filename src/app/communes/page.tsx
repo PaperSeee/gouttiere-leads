@@ -1,6 +1,7 @@
+import DevisCta from "@/components/DevisCta";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, MapPin, Phone } from "lucide-react";
+import { ArrowRight, MapPin } from "lucide-react";
 import Breadcrumb from "@/components/Breadcrumb";
 import { avecOg } from "@/lib/og";
 
@@ -69,9 +70,7 @@ export default function CommunesPage() {
             maisons de rapport le long du canal. Choisissez la vôtre pour voir nos conseils locaux, les prix et les
             questions fréquentes. Déplacement inclus dans le devis, partout dans la Région.
           </p>
-          <a href="tel:0451053370" className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#F97316] px-6 py-3.5 font-bold text-white hover:bg-orange-500">
-            <Phone size={18} /> 0451 05 33 70
-          </a>
+          <DevisCta className="mt-6 inline-flex items-center gap-2 rounded-xl bg-[#F97316] px-6 py-3.5 font-bold text-white hover:bg-orange-500" />
         </div>
       </section>
       <section className="py-14 bg-white">

@@ -1,6 +1,7 @@
+import DevisCta from "@/components/DevisCta";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Phone, CheckCircle, ArrowRight, AlertTriangle, Info } from "lucide-react";
+import { CheckCircle, ArrowRight, AlertTriangle, Info } from "lucide-react";
 import Breadcrumb from "@/components/Breadcrumb";
 import TrustNote from "@/components/TrustNote";
 import ContactForm from "@/components/ContactForm";
@@ -208,9 +209,7 @@ export default function Tarifs() {
               fixé dans un devis gratuit, avant l&apos;intervention.
             </p>
             <div className="flex flex-col sm:flex-row gap-3">
-              <a href="tel:0451053370" className="flex items-center justify-center gap-2 bg-[#F97316] hover:bg-orange-500 text-white font-bold px-6 py-3 rounded-xl transition-colors">
-                <Phone size={18} /> 0451 05 33 70 — Devis gratuit
-              </a>
+              <DevisCta className="flex items-center justify-center gap-2 bg-[#F97316] hover:bg-orange-500 text-white font-bold px-6 py-3 rounded-xl transition-colors" />
               <a href="#devis" className="flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold px-6 py-3 rounded-xl transition-colors">
                 Formulaire de devis <ArrowRight size={16} />
               </a>
@@ -435,9 +434,7 @@ export default function Tarifs() {
             Appelez-nous ou remplissez le formulaire. Un professionnel indépendant vous rappelle avec un prix précis, adapté à votre maison.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <a href="tel:0451053370" className="flex items-center justify-center gap-2 bg-[#F97316] hover:bg-orange-500 text-white font-bold px-7 py-3.5 rounded-xl transition-colors">
-              <Phone size={18} /> 0451 05 33 70
-            </a>
+            <DevisCta className="flex items-center justify-center gap-2 bg-[#F97316] hover:bg-orange-500 text-white font-bold px-7 py-3.5 rounded-xl transition-colors" />
             <a href="#devis" className="flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white font-bold px-7 py-3.5 rounded-xl transition-colors">
               Formulaire de devis <ArrowRight size={16} />
             </a>

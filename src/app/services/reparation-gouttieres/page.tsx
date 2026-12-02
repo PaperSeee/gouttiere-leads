@@ -1,6 +1,7 @@
+import DevisCta from "@/components/DevisCta";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Phone, CheckCircle, ArrowRight, Wrench } from "lucide-react";
+import { CheckCircle, ArrowRight, Wrench } from "lucide-react";
 import Breadcrumb from "@/components/Breadcrumb";
 import ContactForm from "@/components/ContactForm";
 import ServiceGuides from "@/components/ServiceGuides";
@@ -89,9 +90,7 @@ export default function ReparationGouttieres() {
             <p className="text-gray-300 text-lg mb-6 leading-relaxed">
               Réparer une gouttière à Bruxelles coûte en général 40 à 80 € pour un joint ou un collet qui fuit, et 8 à 15 € par crochet remplacé ; un tronçon se remplace au mètre, de 15 à 25 €/ml en PVC à 35 à 55 €/ml en zinc, pose comprise. Le devis gratuit tranche entre réparation ciblée et remplacement.
             </p>
-            <a href="tel:0451053370" className="inline-flex items-center gap-2 bg-[#F97316] hover:bg-orange-500 text-white font-bold px-6 py-3 rounded-xl transition-colors">
-              <Phone size={18} /> 0451 05 33 70
-            </a>
+            <DevisCta className="inline-flex items-center gap-2 bg-[#F97316] hover:bg-orange-500 text-white font-bold px-6 py-3 rounded-xl transition-colors" />
           </div>
         </div>
       </section>
@@ -213,9 +212,7 @@ export default function ReparationGouttieres() {
                     <span className="font-bold">20–45€/ml</span>
                   </div>
                 </div>
-                <a href="tel:0451053370" className="flex items-center justify-center gap-2 bg-[#F97316] text-white font-bold px-4 py-3 rounded-lg w-full hover:bg-orange-500 transition-colors">
-                  <Phone size={16} /> Devis gratuit
-                </a>
+                <DevisCta className="flex items-center justify-center gap-2 bg-[#F97316] text-white font-bold px-4 py-3 rounded-lg w-full hover:bg-orange-500 transition-colors" />
               </div>
 
               <div className="bg-orange-50 border border-orange-200 rounded-xl p-4">

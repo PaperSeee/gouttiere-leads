@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Phone, Mail, MapPin, Clock, MessageCircle } from "lucide-react";
+import { Mail, MapPin, Clock } from "lucide-react";
 import Breadcrumb from "@/components/Breadcrumb";
 import ContactForm from "@/components/ContactForm";
 import { avecOg } from "@/lib/og";
@@ -8,12 +8,12 @@ import { avecOg } from "@/lib/og";
 export const metadata: Metadata = avecOg({
   title: { absolute: "Contact et devis gratuit | Gouttières Bruxelles" },
   description:
-    "Devis gratuit pour vos gouttières à Bruxelles : appelez le 0451 05 33 70 ou remplissez le formulaire. Un professionnel indépendant vous rappelle pour le devis.",
-  keywords: ["contact nettoyage gouttières Bruxelles", "devis gouttières Bruxelles gratuit", "0451 05 33 70", "demande devis gouttières"],
+    "Devis gratuit pour vos gouttières à Bruxelles : remplissez le formulaire : des professionnels de votre région vous contactent pour un devis.",
+  keywords: ["contact nettoyage gouttières Bruxelles", "devis gouttières Bruxelles gratuit", "demande devis gouttières"],
   alternates: { canonical: "https://www.nettoyage-gouttieres-bruxelles.be/contact" },
   openGraph: {
     title: "Contact — Devis Gratuit Nettoyage Gouttières Bruxelles",
-    description: "Demandez votre devis gratuit, sans engagement. Téléphone : 0451 05 33 70.",
+    description: "Demandez votre devis gratuit, sans engagement.",
     url: "https://www.nettoyage-gouttieres-bruxelles.be/contact",
     type: "website",
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Contact nettoyage gouttières Bruxelles" }],
@@ -47,37 +47,6 @@ export default function Contact() {
               <h2 className="text-2xl font-bold text-gray-900 mb-8">Nos coordonnées</h2>
 
               <div className="space-y-6">
-                <div className="flex items-start gap-4">
-                  <div className="bg-green-100 p-3 rounded-xl flex-shrink-0">
-                    <Phone size={22} className="text-[#1A4731]" />
-                  </div>
-                  <div>
-                    <p className="font-semibold text-gray-900">Téléphone</p>
-                    <a href="tel:0451053370" className="text-[#F97316] font-bold text-xl hover:text-orange-500 transition-colors">
-                      0451 05 33 70
-                    </a>
-                    <p className="text-gray-500 text-sm mt-1">Lun–Ven 7h30–18h | Sam 8h–14h</p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-4">
-                  <div className="bg-green-100 p-3 rounded-xl flex-shrink-0">
-                    <MessageCircle size={22} className="text-[#1A4731]" />
-                  </div>
-                  <div>
-                    <p className="font-semibold text-gray-900">WhatsApp</p>
-                    <a
-                      href="https://wa.me/32477234187"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-[#25D366] font-bold text-lg hover:underline"
-                    >
-                      Écrire sur WhatsApp
-                    </a>
-                    <p className="text-gray-500 text-sm mt-1">Réponse rapide</p>
-                  </div>
-                </div>
-
                 <div className="flex items-start gap-4">
                   <div className="bg-green-100 p-3 rounded-xl flex-shrink-0">
                     <Mail size={22} className="text-[#1A4731]" />

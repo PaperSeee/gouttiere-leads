@@ -1,6 +1,7 @@
+import DevisCta from "@/components/DevisCta";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Phone } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Breadcrumb from "@/components/Breadcrumb";
 import FAQAccordion from "@/components/FAQAccordion";
 import { avecOg } from "@/lib/og";
@@ -35,7 +36,7 @@ const faqs = [
   },
   {
     question: "Un professionnel peut-il intervenir en urgence en cas de débordement ?",
-    answer: "Oui. En cas de débordement actif lors de fortes pluies, appelez directement le 0451 05 33 70 : votre demande est transmise au professionnel indépendant qui intervient dans votre commune, et le délai d'intervention vous est annoncé au téléphone. Le tarif urgence est de 120 à 200€ selon le jour et l'heure d'intervention.",
+    answer: "Oui. En cas de débordement actif lors de fortes pluies, faites votre demande de devis en ligne : des professionnels de votre région vous recontactent. Le tarif urgence est de 120 à 200€ selon le jour et l'heure d'intervention.",
   },
   {
     question: "Quelle est la durée d'un nettoyage de gouttières ?",
@@ -83,7 +84,7 @@ const faqs = [
   },
   {
     question: "Comment se passe le devis ?",
-    answer: "Le processus est simple : vous nous contactez par téléphone (0451 05 33 70) ou via notre formulaire en ligne. Nous convenons d'un rendez-vous pour une visite gratuite de votre bien. Sur place, le professionnel inspecte l'état de vos gouttières et vous remet un devis écrit détaillé, fixant le prix exact avant toute intervention. Vous acceptez ou refusez librement. Si vous acceptez, l'intervention est planifiée selon vos disponibilités.",
+    answer: "Le processus est simple : vous remplissez notre formulaire en ligne. Nous convenons d'un rendez-vous pour une visite gratuite de votre bien. Sur place, le professionnel inspecte l'état de vos gouttières et vous remet un devis écrit détaillé, fixant le prix exact avant toute intervention. Vous acceptez ou refusez librement. Si vous acceptez, l'intervention est planifiée selon vos disponibilités.",
   },
 ];
 
@@ -162,9 +163,7 @@ export default function FAQ() {
               en heures ouvrables.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
-              <a href="tel:0451053370" className="flex items-center justify-center gap-2 bg-[#F97316] text-white font-bold px-6 py-3 rounded-xl hover:bg-orange-500 transition-colors">
-                <Phone size={18} /> 0451 05 33 70
-              </a>
+              <DevisCta className="flex items-center justify-center gap-2 bg-[#F97316] text-white font-bold px-6 py-3 rounded-xl hover:bg-orange-500 transition-colors" />
               <Link href="/contact" className="flex items-center justify-center gap-2 bg-white text-[#1A4731] font-bold px-6 py-3 rounded-xl hover:bg-gray-100 transition-colors">
                 Nous écrire <ArrowRight size={18} />
               </Link>

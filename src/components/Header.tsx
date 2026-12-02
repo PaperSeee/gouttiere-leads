@@ -1,8 +1,9 @@
 "use client";
+import DevisCta from "@/components/DevisCta";
 
 import Link from "next/link";
 import { useState } from "react";
-import { Phone, Menu, X, ChevronDown, Clock, MapPin } from "lucide-react";
+import { Menu, X, ChevronDown, Clock, MapPin } from "lucide-react";
 import Logo from "./Logo";
 
 const communes = [
@@ -96,14 +97,7 @@ export default function Header() {
           </nav>
 
           <div className="flex items-center gap-2">
-            <a
-              href="tel:0451053370"
-              className="flex h-10 w-10 items-center justify-center gap-2 rounded-xl bg-[#F97316] text-sm font-extrabold text-white shadow-[0_8px_20px_-8px_rgba(249,115,22,0.8)] transition-colors hover:bg-[#EA580C] sm:h-auto sm:w-auto sm:px-4 sm:py-2.5"
-              aria-label="Appeler le 0451 05 33 70"
-            >
-              <Phone size={16} />
-              <span className="hidden sm:inline">0451 05 33 70</span>
-            </a>
+            <DevisCta court className="flex h-10 w-10 items-center justify-center gap-2 rounded-xl bg-[#F97316] text-sm font-extrabold text-white shadow-[0_8px_20px_-8px_rgba(249,115,22,0.8)] transition-colors hover:bg-[#EA580C] sm:h-auto sm:w-auto sm:px-4 sm:py-2.5" />
             <button
               className="flex h-10 w-10 items-center justify-center rounded-xl border border-gray-300 text-[#133826] lg:hidden"
               onClick={() => setMobileOpen(!mobileOpen)}

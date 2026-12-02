@@ -1,3 +1,4 @@
+import ViePriveeBobex from "@/components/ViePriveeBobex";
 import type { Metadata } from "next";
 import Breadcrumb from "@/components/Breadcrumb";
 
@@ -32,8 +33,7 @@ export default function MentionsLegales() {
                 <strong>Éditeur :</strong> Ilias Dorhmi, entreprise individuelle sous le nom commercial HqDigital, numéro d&apos;entreprise (BCE) BE 1043.624.483, Hof ter Lokerenstraat, 9320 Aalst (Belgique)<br />
                 <strong>Responsable de la publication :</strong> Ilias Dorhmi<br />
                 <strong>Zone d&apos;activité :</strong> Bruxelles, Belgique<br />
-                <strong>Téléphone :</strong> 0451 05 33 70<br />
-                <strong>Email :</strong> contact@nettoyage-gouttieres-bruxelles.be<br />
+                                <strong>Email :</strong> contact@nettoyage-gouttieres-bruxelles.be<br />
                 <strong>Activité :</strong> Site d&apos;information et de mise en relation (nettoyage, débouchage, réparation et entretien de gouttières)
               </p>
             </section>
@@ -137,13 +137,14 @@ export default function MentionsLegales() {
               </p>
             </section>
 
+            <ViePriveeBobex />
+
             <section>
               <h2 className="text-xl font-bold text-gray-900 mb-3">9. Contact</h2>
               <p className="text-gray-600 leading-relaxed">
                 Pour toute question relative à ces mentions légales ou à la protection de vos
                 données personnelles :<br />
-                Email : contact@nettoyage-gouttieres-bruxelles.be<br />
-                Téléphone : 0451 05 33 70
+                Email : contact@nettoyage-gouttieres-bruxelles.be
               </p>
             </section>
           </div>

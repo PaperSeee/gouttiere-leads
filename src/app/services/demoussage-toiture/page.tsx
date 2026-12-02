@@ -1,6 +1,7 @@
+import DevisCta from "@/components/DevisCta";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Phone, CheckCircle, ArrowRight, Leaf } from "lucide-react";
+import { CheckCircle, ArrowRight, Leaf } from "lucide-react";
 import Breadcrumb from "@/components/Breadcrumb";
 import ContactForm from "@/components/ContactForm";
 import ServiceGuides from "@/components/ServiceGuides";
@@ -121,9 +122,7 @@ export default function DemoussageToiture() {
               couverture 3 à 5 ans. Comptez 8 à 20 €/m² (prix observés en Belgique, relevé le 11/10/2026), gouttières nettoyées lors de la même visite. Devis
               gratuit, prix annoncé avant les travaux.
             </p>
-            <a href="tel:0451053370" className="inline-flex items-center gap-2 bg-[#F97316] hover:bg-orange-500 text-white font-bold px-6 py-3 rounded-xl transition-colors">
-              <Phone size={18} /> 0451 05 33 70
-            </a>
+            <DevisCta className="inline-flex items-center gap-2 bg-[#F97316] hover:bg-orange-500 text-white font-bold px-6 py-3 rounded-xl transition-colors" />
           </div>
         </div>
       </section>
@@ -244,9 +243,7 @@ export default function DemoussageToiture() {
                     <span className="font-bold text-[#F97316]">Remise</span>
                   </div>
                 </div>
-                <a href="tel:0451053370" className="flex items-center justify-center gap-2 bg-[#F97316] text-white font-bold px-4 py-3 rounded-lg w-full hover:bg-orange-500 transition-colors">
-                  <Phone size={16} /> Devis gratuit
-                </a>
+                <DevisCta className="flex items-center justify-center gap-2 bg-[#F97316] text-white font-bold px-4 py-3 rounded-lg w-full hover:bg-orange-500 transition-colors" />
               </div>
 
               <div className="bg-orange-50 border border-orange-200 rounded-xl p-4">

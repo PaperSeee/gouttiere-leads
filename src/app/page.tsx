@@ -1,22 +1,7 @@
+import DevisCta from "@/components/DevisCta";
 import type { Metadata } from "next";
 import Link from "next/link";
-import {
-  Phone,
-  Droplets,
-  AlertTriangle,
-  Wrench,
-  Leaf,
-  Clock,
-  Shield,
-  CheckCircle,
-  ArrowRight,
-  Euro,
-  Home,
-  ThumbsUp,
-  ShieldCheck,
-  CalendarCheck,
-  Landmark,
-} from "lucide-react";
+import { Droplets, AlertTriangle, Wrench, Leaf, Clock, Shield, CheckCircle, ArrowRight, Euro, Home, ThumbsUp, ShieldCheck, CalendarCheck, Landmark } from "lucide-react";
 import ContactForm from "@/components/ContactForm";
 import TrustNote from "@/components/TrustNote";
 import FAQAccordion from "@/components/FAQAccordion";
@@ -83,7 +68,7 @@ const homeFaqs = [
   {
     question: "Un professionnel peut-il intervenir en urgence en cas de débordement ?",
     answer:
-      "Oui. En cas de débordement actif lors de fortes pluies, appelez directement le 0451 05 33 70 : votre demande est transmise au professionnel indépendant qui intervient dans votre commune, et le délai d'intervention vous est annoncé au téléphone. Un débouchage urgent coûte en général 120 à 200 € selon le jour et l'heure.",
+      "Oui. En cas de débordement actif lors de fortes pluies, faites votre demande de devis en ligne : des professionnels de votre région vous recontactent. Un débouchage urgent coûte en général 120 à 200 € selon le jour et l'heure.",
   },
   {
     question: "Nettoyez-vous aussi les corniches et les chéneaux ?",
@@ -228,10 +213,7 @@ export default function HomePage() {
               ))}
             </ul>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <a href="tel:0451053370" className="flex items-center justify-center gap-2 rounded-xl bg-[#F97316] px-7 py-4 text-lg font-extrabold text-white shadow-[0_12px_30px_-10px_rgba(249,115,22,0.9)] transition-colors hover:bg-[#EA580C]">
-                <Phone size={20} />
-                0451 05 33 70
-              </a>
+              <DevisCta className="flex items-center justify-center gap-2 rounded-xl bg-[#F97316] px-7 py-4 text-lg font-extrabold text-white shadow-[0_12px_30px_-10px_rgba(249,115,22,0.9)] transition-colors hover:bg-[#EA580C]" />
               <a href="#devis-rapide" className="flex items-center justify-center gap-2 rounded-xl border-2 border-white/25 px-7 py-4 text-lg font-bold text-white transition-colors hover:border-white/60 lg:hidden">
                 Devis en ligne
                 <ArrowRight size={20} />
@@ -289,10 +271,7 @@ export default function HomePage() {
                 </li>
               ))}
             </ul>
-            <a href="tel:0451053370" className="mt-8 inline-flex items-center gap-2 rounded-xl bg-[#133826] px-6 py-3.5 font-bold text-white transition-colors hover:bg-[#1F7A55]">
-              <Phone size={18} />
-              Un doute ? Appelez-nous
-            </a>
+            <DevisCta className="mt-8 inline-flex items-center gap-2 rounded-xl bg-[#133826] px-6 py-3.5 font-bold text-white transition-colors hover:bg-[#1F7A55]" />
           </div>
           <div className="rounded-3xl bg-gradient-to-b from-sky-100 to-sky-50 p-4 shadow-inner ring-1 ring-sky-200/60 sm:p-6">
             <GutterIllustration className="h-auto w-full" />
@@ -439,10 +418,7 @@ export default function HomePage() {
               Les demandes sont traitées dans les 19 communes de la Région bruxelloise, déplacement compris dans
               le devis. Chaque commune a sa page : bâti, arbres et accès y sont décrits.
             </p>
-            <a href="tel:0451053370" className="mt-7 inline-flex items-center gap-2 rounded-xl bg-[#F97316] px-6 py-3.5 font-extrabold text-white hover:bg-[#EA580C]">
-              <Phone size={18} />
-              0451 05 33 70
-            </a>
+            <DevisCta className="mt-7 inline-flex items-center gap-2 rounded-xl bg-[#F97316] px-6 py-3.5 font-extrabold text-white hover:bg-[#EA580C]" />
           </div>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
             {communes.map((c) => (
@@ -465,7 +441,7 @@ export default function HomePage() {
             <h2 className="mt-2 text-3xl font-extrabold text-[#133826] md:text-4xl">Recevez votre prix</h2>
             <p className="mt-4 text-lg text-gray-600">
               Remplissez le formulaire ou appelez directement le{" "}
-              <a href="tel:0451053370" className="font-bold text-[#133826] underline decoration-[#F97316]">0451 05 33 70</a>.
+              <DevisCta className="font-bold text-[#133826] underline decoration-[#F97316]" />.
               Un professionnel indépendant vous rappelle pour fixer le prix.
             </p>
             <ul className="mt-6 space-y-2.5">

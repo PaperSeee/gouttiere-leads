@@ -1,6 +1,7 @@
+import DevisCta from "@/components/DevisCta";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Phone, CheckCircle, ArrowRight, CalendarCheck, Clock, Shield, Percent } from "lucide-react";
+import { CheckCircle, ArrowRight, CalendarCheck, Clock, Shield, Percent } from "lucide-react";
 import Breadcrumb from "@/components/Breadcrumb";
 import ContactForm from "@/components/ContactForm";
 import ServiceGuides from "@/components/ServiceGuides";
@@ -92,9 +93,7 @@ export default function ContratEntretienGouttieres() {
               Un contrat d&apos;entretien de gouttières prévoit un ou deux passages planifiés chaque année — à l&apos;automne après la chute des feuilles, et au printemps si de grands arbres surplombent le toit — avec nettoyage, test d&apos;écoulement et contrôle de l&apos;état. Il convient surtout aux copropriétés et aux maisons sous les arbres ; les conditions figurent dans un devis gratuit.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <a href="tel:0451053370" className="flex items-center justify-center gap-2 bg-[#F97316] hover:bg-orange-500 text-white font-bold px-6 py-3 rounded-xl transition-colors">
-                <Phone size={18} /> 0451 05 33 70
-              </a>
+              <DevisCta className="flex items-center justify-center gap-2 bg-[#F97316] hover:bg-orange-500 text-white font-bold px-6 py-3 rounded-xl transition-colors" />
               <a href="#devis" className="flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white font-bold px-6 py-3 rounded-xl transition-colors">
                 Devis gratuit <ArrowRight size={18} />
               </a>
@@ -172,9 +171,7 @@ export default function ContratEntretienGouttieres() {
                   Le tarif du contrat dépend de la fréquence choisie et se calcule sur la base de votre
                   tarif de nettoyage habituel ; ses conditions sont fixées dans le devis. Devis gratuit, sans engagement.
                 </p>
-                <a href="tel:0451053370" className="flex items-center justify-center gap-2 bg-[#F97316] text-white font-bold px-4 py-3 rounded-lg w-full hover:bg-orange-500 transition-colors">
-                  <Phone size={16} /> 0451 05 33 70
-                </a>
+                <DevisCta className="flex items-center justify-center gap-2 bg-[#F97316] text-white font-bold px-4 py-3 rounded-lg w-full hover:bg-orange-500 transition-colors" />
               </div>
 
               <div className="bg-gray-50 rounded-2xl p-6">

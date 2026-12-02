@@ -1,3 +1,4 @@
+import DevisCta from "@/components/DevisCta";
 import type { Metadata } from "next"
 import Link from "next/link"
 import GutterIllustration from "@/components/GutterIllustration"
@@ -56,9 +57,7 @@ export default function SaintJossePage() {
                 {getCommune("saint-josse-ten-noode").answer}
               </p>
               <div className="flex flex-wrap gap-3">
-                <a href="tel:0451053370" className="inline-flex items-center gap-2 bg-[#F97316] hover:bg-orange-500 text-white font-bold px-6 py-3.5 rounded-xl transition-colors shadow-md shadow-orange-100">
-                  <Phone size={18} />0451 05 33 70
-                </a>
+                <DevisCta className="inline-flex items-center gap-2 bg-[#F97316] hover:bg-orange-500 text-white font-bold px-6 py-3.5 rounded-xl transition-colors shadow-md shadow-orange-100" />
                 <a href="#devis" className="inline-flex items-center gap-2 border-2 border-gray-200 hover:border-[#1A4731] text-gray-700 hover:text-[#1A4731] font-semibold px-6 py-3.5 rounded-xl transition-colors">
                   Devis gratuit <ArrowRight size={16} />
                 </a>
@@ -195,7 +194,7 @@ export default function SaintJossePage() {
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-8">
             <h2 className="text-2xl font-bold text-gray-900 mb-2">Devis gratuit — Saint-Josse-ten-Noode</h2>
-            <p className="text-gray-500 text-sm">Devis gratuit et sans engagement · ou appelez le <a href="tel:0451053370" className="font-bold text-[#1A4731] hover:text-[#F97316]">0451 05 33 70</a></p>
+            <p className="text-gray-500 text-sm">Devis gratuit et sans engagement</p>
           </div>
           <div className="bg-gray-50 border border-gray-200 rounded-2xl p-6 sm:p-8"><ContactForm defaultCommune="Saint-Josse-ten-Noode" /></div>
         </div>

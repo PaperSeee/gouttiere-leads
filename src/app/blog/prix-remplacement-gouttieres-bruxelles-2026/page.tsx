@@ -1,3 +1,4 @@
+import DevisCta from "@/components/DevisCta";
 import type { Metadata } from "next"
 import Link from "next/link"
 import { ArrowRight, CheckCircle, Clock, Tag } from "lucide-react"
@@ -227,9 +228,7 @@ export default function BlogPrixRemplacementGouttieresBruxelles2026Page() {
               <p className="text-green-200 text-sm mb-4">
                 Estimation gratuite pour toute la Région bruxelloise. Sans engagement.
               </p>
-              <a href="tel:0451053370" className="flex items-center justify-center gap-2 bg-white text-[#1A4731] font-bold py-3 px-4 rounded-xl text-sm hover:bg-green-50 transition mb-3">
-                0451 05 33 70
-              </a>
+              <DevisCta className="flex items-center justify-center gap-2 bg-white text-[#1A4731] font-bold py-3 px-4 rounded-xl text-sm hover:bg-green-50 transition mb-3" />
               <Link href="/contact" className="flex items-center justify-center gap-2 border border-white/30 text-white font-semibold py-3 px-4 rounded-xl text-sm hover:bg-white/10 transition">
                 Devis gratuit <ArrowRight size={14} />
               </Link>

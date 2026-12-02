@@ -1,3 +1,4 @@
+import DevisCta from "@/components/DevisCta";
 import type { Metadata } from "next"
 import Link from "next/link"
 import { Phone, ArrowRight, CheckCircle, Calendar, Clock, Tag, AlertTriangle } from "lucide-react"
@@ -63,7 +64,7 @@ export default function BlogDebordementPage() {
           {
             "@type": "Question",
             name: "Combien coûte un débouchage d'urgence à Bruxelles ?",
-            acceptedAnswer: { "@type": "Answer", text: "Le débouchage d'urgence est facturé entre 120 et 200€ selon l'accessibilité et la nature du bouchon. Le délai d'intervention vous est annoncé au téléphone. Devis gratuit au 0451 05 33 70." },
+            acceptedAnswer: { "@type": "Answer", text: "Le débouchage d'urgence est facturé entre 120 et 200€ selon l'accessibilité et la nature du bouchon. Devis gratuit en ligne." },
           },
         ],
       },
@@ -102,13 +103,7 @@ export default function BlogDebordementPage() {
             Une gouttière déborde le plus souvent parce qu&apos;elle est bouchée par des feuilles et des mousses, ou parce que sa descente pluviale est obstruée. Viennent ensuite une pente incorrecte, un joint défaillant, une gouttière décrochée ou trop petite. L&apos;eau qui passe par-dessus abîme la façade et sature le pied du mur : faites déboucher sans attendre la prochaine averse.
           </p>
           <div className="mt-6">
-            <a
-              href="tel:0451053370"
-              className="inline-flex items-center gap-2 bg-red-500 hover:bg-red-600 text-white font-bold px-6 py-3 rounded-xl transition-colors"
-            >
-              <Phone size={18} />
-              Urgence — 0451 05 33 70
-            </a>
+            <DevisCta className="inline-flex items-center gap-2 bg-red-500 hover:bg-red-600 text-white font-bold px-6 py-3 rounded-xl transition-colors" />
           </div>
         </div>
       </section>
@@ -120,7 +115,7 @@ export default function BlogDebordementPage() {
             <AlertTriangle size={20} className="text-red-500 flex-shrink-0 mt-0.5" />
             <p className="text-red-800 text-sm">
               <strong>Débordement actif en ce moment ?</strong> N&apos;attendez pas — chaque heure de pluie aggrave les dégâts. Appelez le{" "}
-              <a href="tel:0451053370" className="font-bold underline">0451 05 33 70</a>
+              <DevisCta className="font-bold underline" />
               {" "}— le délai d&apos;intervention vous est annoncé au téléphone.
             </p>
           </div>
@@ -337,7 +332,7 @@ export default function BlogDebordementPage() {
                 },
                 {
                   q: "Combien coûte un débouchage d'urgence à Bruxelles ?",
-                  a: "Le débouchage d'urgence est facturé entre 120 et 200€ selon l'accessibilité et la nature du bouchon. Le délai d'intervention vous est annoncé au téléphone. Devis gratuit au 0451 05 33 70.",
+                  a: "Le débouchage d'urgence est facturé entre 120 et 200€ selon l'accessibilité et la nature du bouchon. Devis gratuit en ligne.",
                 },
               ].map((faq, i) => (
                 <div key={i} className="bg-gray-50 rounded-xl border border-gray-100 p-5">
@@ -364,13 +359,7 @@ export default function BlogDebordementPage() {
                 <h3 className="text-xl font-bold mb-2">Gouttière qui déborde ? Demandez un débouchage</h3>
                 <p className="text-gray-300 text-sm">Devis gratuit · Prix annoncé avant l'intervention · Débouchage haute pression</p>
               </div>
-              <a
-                href="tel:0451053370"
-                className="flex items-center gap-2 bg-[#F97316] hover:bg-orange-500 text-white font-bold px-5 py-3 rounded-xl whitespace-nowrap transition-colors"
-              >
-                <Phone size={18} />
-                0451 05 33 70
-              </a>
+              <DevisCta className="flex items-center gap-2 bg-[#F97316] hover:bg-orange-500 text-white font-bold px-5 py-3 rounded-xl whitespace-nowrap transition-colors" />
             </div>
           </div>
         </div>
@@ -400,9 +389,7 @@ export default function BlogDebordementPage() {
               </div>
               <div className="mt-6 p-4 bg-[#1A4731] rounded-xl">
                 <p className="text-white font-semibold mb-1 text-sm">Appel direct</p>
-                <a href="tel:0451053370" className="flex items-center gap-2 text-[#F97316] font-bold text-lg hover:text-orange-400 transition-colors">
-                  <Phone size={20} />0451 05 33 70
-                </a>
+                <DevisCta className="flex items-center gap-2 text-[#F97316] font-bold text-lg hover:text-orange-400 transition-colors" />
                 <p className="text-gray-400 text-xs mt-1">Lun–Ven 7h30–18h | Sam 8h–14h</p>
               </div>
             </div>

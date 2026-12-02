@@ -1,6 +1,7 @@
+import DevisCta from "@/components/DevisCta";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Phone, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Page introuvable",
@@ -25,9 +26,7 @@ export default function NotFound() {
         <p className="mt-4 text-gray-600">
           Vos gouttières, elles, n&apos;attendent pas. Appelez-nous directement ou reprenez depuis l&apos;une de ces pages.
         </p>
-        <a href="tel:0451053370" className="mt-7 inline-flex items-center gap-2 rounded-xl bg-[#F97316] px-6 py-3.5 font-extrabold text-white hover:bg-[#EA580C]">
-          <Phone size={18} /> 0451 05 33 70
-        </a>
+        <DevisCta className="mt-7 inline-flex items-center gap-2 rounded-xl bg-[#F97316] px-6 py-3.5 font-extrabold text-white hover:bg-[#EA580C]" />
         <ul className="mt-10 grid gap-2 sm:grid-cols-2 text-left">
           {links.map((l) => (
             <li key={l.href}>

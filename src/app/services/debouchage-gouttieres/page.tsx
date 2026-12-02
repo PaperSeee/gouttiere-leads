@@ -1,6 +1,7 @@
+import DevisCta from "@/components/DevisCta";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Phone, CheckCircle, ArrowRight, AlertTriangle, Clock } from "lucide-react";
+import { CheckCircle, ArrowRight, AlertTriangle, Clock } from "lucide-react";
 import Breadcrumb from "@/components/Breadcrumb";
 import ContactForm from "@/components/ContactForm";
 import ServiceGuides from "@/components/ServiceGuides";
@@ -38,7 +39,7 @@ export const metadata: Metadata = avecOg({
   openGraph: {
     type: "website",
     title: "Débouchage de gouttières à Bruxelles — urgence",
-    description: "Débouchage urgent gouttières et descentes pluviales à Bruxelles, test d'écoulement inclus. Appelez le 0451 05 33 70.",
+    description: "Débouchage urgent gouttières et descentes pluviales à Bruxelles, test d'écoulement inclus. Demandez vos devis gratuits en ligne.",
     url: "https://www.nettoyage-gouttieres-bruxelles.be/services/debouchage-gouttieres",
     images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Débouchage gouttières urgence Bruxelles" }],
   },
@@ -91,9 +92,7 @@ export default function DebouchageGouttieres() {
               Le débouchage d&apos;une gouttière ou d&apos;une descente pluviale à Bruxelles coûte en général 120 à 160 € en semaine et 160 à 200 € le week-end ou un jour férié, test d&apos;écoulement compris. Il se demande dès que l&apos;eau passe par-dessus la gouttière pendant la pluie, avant qu&apos;elle n&apos;atteigne la façade ou les fondations.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
-              <a href="tel:0451053370" className="flex items-center justify-center gap-2 bg-yellow-400 hover:bg-yellow-300 text-red-900 font-bold px-6 py-4 rounded-xl text-lg transition-colors">
-                <Phone size={20} /> Urgence : 0451 05 33 70
-              </a>
+              <DevisCta className="flex items-center justify-center gap-2 bg-yellow-400 hover:bg-yellow-300 text-red-900 font-bold px-6 py-4 rounded-xl text-lg transition-colors" />
             </div>
             <TrustNote className="mt-5" tone="dark" />
             <div className="flex items-center gap-2 mt-4 text-red-200 text-sm">
@@ -181,9 +180,7 @@ export default function DebouchageGouttieres() {
                     <span className="font-bold">160–200€</span>
                   </div>
                 </div>
-                <a href="tel:0451053370" className="flex items-center justify-center gap-2 bg-yellow-400 text-red-900 font-bold px-4 py-3 rounded-lg w-full hover:bg-yellow-300 transition-colors">
-                  <Phone size={16} /> Appeler maintenant
-                </a>
+                <DevisCta className="flex items-center justify-center gap-2 bg-yellow-400 text-red-900 font-bold px-4 py-3 rounded-lg w-full hover:bg-yellow-300 transition-colors" />
               </div>
 
               <div className="bg-gray-50 rounded-2xl p-6">

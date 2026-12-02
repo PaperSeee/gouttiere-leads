@@ -1,3 +1,4 @@
+import DevisCta from "@/components/DevisCta";
 import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
@@ -157,9 +158,7 @@ export default async function GuidePage({ params }: PageProps<"/blog/[slug]">) {
                 Devis gratuit, prix annoncé avant l&apos;intervention, dans les 19 communes de la Région.
               </p>
               <div className="flex flex-wrap gap-3">
-                <a href="tel:0451053370" className="inline-flex items-center gap-2 rounded-xl bg-[#F97316] px-5 py-3 font-bold text-white hover:bg-orange-500">
-                  <Phone size={16} /> 0451 05 33 70
-                </a>
+                <DevisCta className="inline-flex items-center gap-2 rounded-xl bg-[#F97316] px-5 py-3 font-bold text-white hover:bg-orange-500" />
                 {service && (
                   <Link href={`/services/${service}`} className="inline-flex items-center gap-2 rounded-xl border-2 border-[#1A4731] px-5 py-3 font-bold text-[#1A4731] hover:bg-white">
                     {SERVICE_LABELS[service]} <ArrowRight size={16} />
