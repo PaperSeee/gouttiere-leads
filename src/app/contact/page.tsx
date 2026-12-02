@@ -34,7 +34,7 @@ export default function Contact() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h1 className="text-3xl sm:text-4xl font-bold mb-4">Contactez-nous</h1>
           <p className="text-gray-300 text-lg max-w-2xl">
-            Demandez votre devis gratuit ou posez-nous vos questions. Votre demande est transmise à un professionnel indépendant qui vous rappelle.
+            Demandez votre devis gratuit ou posez-nous vos questions. Un conseiller vous rappelle (en général sous 48 heures ouvrables) pour préciser votre demande, puis des professionnels de votre région vous contactent pour un devis gratuit et sans engagement.
           </p>
         </div>
       </section>

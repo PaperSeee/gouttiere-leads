@@ -379,7 +379,7 @@ export default function BlogAutomneGouttieresBruxellesPage() {
             <div>
               <h2 className="text-2xl font-bold text-gray-900 mb-4">Demander un devis gratuit</h2>
               <p className="text-gray-600 mb-6 leading-relaxed">
-                Prêt à préparer vos gouttières avant l'automne ? Remplissez le formulaire ou appelez-nous directement. Un professionnel indépendant vous rappelle pour établir le devis.
+                Prêt à préparer vos gouttières avant l'automne ? Remplissez le formulaire ou appelez-nous directement. Un conseiller vous rappelle, puis des professionnels de votre région vous contactent pour établir le devis.
               </p>
               <div className="space-y-3">
                 {[

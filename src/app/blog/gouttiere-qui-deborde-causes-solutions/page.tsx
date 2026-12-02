@@ -372,7 +372,7 @@ export default function BlogDebordementPage() {
             <div>
               <h2 className="text-2xl font-bold text-gray-900 mb-4">Demander une intervention rapide</h2>
               <p className="text-gray-600 mb-6 leading-relaxed">
-                Gouttière qui déborde ? Remplissez le formulaire ou appelez directement. Un professionnel indépendant vous rappelle.
+                Gouttière qui déborde ? Remplissez le formulaire ou appelez directement. Un conseiller vous rappelle, puis des professionnels de votre région vous contactent pour un devis gratuit.
               </p>
               <div className="space-y-3">
                 {[

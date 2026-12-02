@@ -167,7 +167,7 @@ const risks = [
 
 const steps = [
   { t: "Vous nous contactez", d: "Par téléphone ou via le formulaire : longueur approximative, hauteur, urgence." },
-  { t: "Devis gratuit, prix annoncé", d: "Un professionnel indépendant vous rappelle et vous annonce son prix avant l'intervention, sans engagement." },
+  { t: "Devis gratuit, prix annoncé", d: "Un conseiller vous rappelle, puis des professionnels de votre région vous contactent et vous annoncent leur prix avant l'intervention, sans engagement." },
   { t: "Intervention au jour convenu", d: "Gouttières et descentes nettoyées, écoulement vérifié avant de partir." },
 ];
 
@@ -225,7 +225,7 @@ export default function HomePage() {
           <div id="devis-rapide" className="scroll-mt-32 rounded-3xl bg-white p-6 text-gray-800 shadow-2xl shadow-black/30 sm:p-7">
             <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#1F7A55]">Devis gratuit</p>
             <h2 className="mt-1 text-2xl font-extrabold text-[#133826]">Recevez votre prix</h2>
-            <p className="mt-1 text-sm text-gray-500">Un professionnel indépendant vous rappelle pour le devis.</p>
+            <p className="mt-1 text-sm text-gray-500">Un conseiller vous rappelle, puis des professionnels vous contactent pour le devis.</p>
             <div className="mt-5">
               <ContactForm compact />
             </div>
