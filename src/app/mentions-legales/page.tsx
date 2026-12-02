@@ -33,7 +33,7 @@ export default function MentionsLegales() {
                 <strong>Éditeur :</strong> Ilias Dorhmi, entreprise individuelle sous le nom commercial HqDigital, numéro d&apos;entreprise (BCE) BE 1043.624.483, Hof ter Lokerenstraat, 9320 Aalst (Belgique)<br />
                 <strong>Responsable de la publication :</strong> Ilias Dorhmi<br />
                 <strong>Zone d&apos;activité :</strong> Bruxelles, Belgique<br />
-                                <strong>Email :</strong> contact@nettoyage-gouttieres-bruxelles.be<br />
+                                <strong>Email :</strong> ilias300@outlook.be<br />
                 <strong>Activité :</strong> Site d&apos;information et de mise en relation (nettoyage, débouchage, réparation et entretien de gouttières)
               </p>
             </section>
@@ -87,7 +87,7 @@ export default function MentionsLegales() {
                 Les données saisies dans le formulaire (nom, téléphone, e-mail, commune, type d&apos;intervention, message) servent uniquement
                 à traiter votre demande de devis : elles sont transmises au professionnel indépendant qui
                 intervient dans votre commune. Elles ne sont jamais vendues à des fins publicitaires. Elles ne sont transmises à une plateforme de mise en relation (par ex. Solvari ou LeadsConnect) que si vous cochez la case prévue dans le formulaire, et uniquement pour recevoir un devis. Pour exercer vos droits, écrivez à :
-                contact@nettoyage-gouttieres-bruxelles.be
+                ilias300@outlook.be
               </p>
               <p className="text-gray-600 leading-relaxed mt-3">
                 <strong>Transmission à une plateforme de mise en relation, uniquement avec votre accord :</strong> si vous cochez dans le formulaire la case «&nbsp;J&apos;accepte que ma demande
@@ -144,7 +144,7 @@ export default function MentionsLegales() {
               <p className="text-gray-600 leading-relaxed">
                 Pour toute question relative à ces mentions légales ou à la protection de vos
                 données personnelles :<br />
-                Email : contact@nettoyage-gouttieres-bruxelles.be
+                Email : ilias300@outlook.be
               </p>
             </section>
           </div>

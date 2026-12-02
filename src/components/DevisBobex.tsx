@@ -10,7 +10,7 @@ import { QUESTIONS, type Question } from "@/lib/bobex-questions";
 import st from "./Devis.module.css";
 
 type L = "fr" | "nl";
-export const POLITIQUE_VERSION = "2026-12-02";
+export const POLITIQUE_VERSION = "2026-12-02-v2"; // texte archivé : ~/leads-bruxelles/bobex/versions/<version>/
 const T = {
   fr: {
     etape: (n: number) => `Étape ${n} sur 2`, besoin: "De quoi avez-vous besoin ?", cp: "Code postal", cpPh: "Ex. 1050", commune: "Commune",
@@ -20,17 +20,17 @@ const T = {
     retour: "‹ Retour à l'étape 1", envoyer: "Envoyer ma demande de devis", envoi: "Envoi…", modifier: "modifier",
     consent: "J'accepte que ma demande soit transmise à Bobex.com NV, qui la transmet à des professionnels de ma région pour recevoir des devis.",
     politique: "Politique de confidentialité de Bobex", promo: "J'accepte de recevoir des offres promotionnelles de Bobex.com NV (facultatif).",
-    r1: "Gratuit et sans engagement", r2: "Vos données ne sont transmises qu'à des professionnels de votre région", r3: "Réponse par téléphone ou e-mail", r4: "Données protégées",
-    rassure: "Un conseiller vous rappelle rapidement (sous 48 h ouvrables) pour préciser votre demande, puis des professionnels de votre région vous contactent pour un devis gratuit et sans engagement.",
+    r1: "Gratuit et sans engagement", r2: "Vos coordonnées servent seulement à votre demande de devis", r3: "Réponse par téléphone ou e-mail", r4: "Données protégées",
+    rassure: "Un conseiller vous téléphone, en général sous 48 heures ouvrables, pour préciser votre demande, puis des professionnels de votre région vous contactent pour un devis gratuit et sans engagement.",
     err: {
       besoin: "Choisissez une réponse ci-dessus.", cp: "Le code postal a 4 chiffres. Exemple : 1050.", zone: "Nous couvrons seulement Bruxelles et la Wallonie.",
       commune: "Il manque le nom de votre commune.", tel: "Il manque des chiffres au numéro de téléphone. Exemple : 0470 12 34 56.", prenom: "Il manque votre prénom.", nom: "Il manque votre nom de famille.",
       email: "L'adresse e-mail est incomplète. Elle doit contenir @ et un point. Exemple : marie.dupont@gmail.com.", adresse: "Il manque votre rue et votre numéro.", adresseNum: "Il manque le numéro de la maison.", desc: "Écrivez au moins une phrase courte (10 lettres minimum).",
-      consent: "Cochez cette case : sans votre accord, nous ne pouvons pas envoyer votre demande.", q: "Choisissez une réponse. Si vous hésitez, prenez « Je ne sais pas ».", q2: "Choisissez une réponse.", telVide: "Il manque votre numéro de téléphone. Exemple : 0470 12 34 56.", serveur: "L'envoi n'a pas marché. Rien n'est effacé : appuyez à nouveau sur le bouton dans un instant.",
+      consent: "Cochez cette case : sans votre accord, nous ne pouvons pas envoyer votre demande.", q: "Choisissez une réponse. Si vous hésitez, prenez « Je ne sais pas ».", q2: "Choisissez une réponse.", telVide: "Il manque votre numéro de téléphone. Exemple : 0470 12 34 56.", serveur: "L'envoi n'a pas marché. Rien n'est effacé : appuyez à nouveau sur le bouton dans un instant.", limite: "Nous avons déjà reçu plusieurs demandes avec ce numéro. Inutile de recommencer : un conseiller vous téléphone.",
     },
     aide: { cp: "Exemple : 1050 (4 chiffres)", tel: "Exemple : 0470 12 34 56", email: "Exemple : marie.dupont@gmail.com", adresse: "Exemple : Rue de la Loi 16", desc: "Exemple : Taches noires au plafond de la salle de bain." },
     suggestion: "Vouliez-vous dire", merciT: "Merci. Votre demande est bien envoyée.", merci: [
-      "Un conseiller vous téléphone sous 48 heures ouvrables. Il vérifie votre demande avec vous.",
+      "Un conseiller vous téléphone, en général sous 48 heures ouvrables. Il vérifie votre demande avec vous.",
       "Ensuite, des professionnels de votre région vous contactent pour un devis.",
       "Vous comparez les devis. C'est gratuit et sans engagement.",
     ], merciTel: "Important : pensez à décrocher, même si le numéro est inconnu. Sans cet appel, votre demande ne peut pas être transmise.",
@@ -43,17 +43,17 @@ const T = {
     retour: "‹ Terug naar stap 1", envoyer: "Mijn offerteaanvraag versturen", envoi: "Verzenden…", modifier: "wijzigen",
     consent: "Ik ga ermee akkoord dat mijn aanvraag wordt doorgegeven aan Bobex.com NV, die ze doorstuurt naar vakmensen uit mijn regio om offertes te ontvangen.",
     politique: "Privacybeleid van Bobex", promo: "Ik wil promotionele aanbiedingen van Bobex.com NV ontvangen (optioneel).",
-    r1: "Gratis en vrijblijvend", r2: "Uw gegevens gaan enkel naar vakmensen uit uw regio", r3: "Antwoord per telefoon of e-mail", r4: "Beschermde gegevens",
-    rassure: "Een adviseur belt u snel terug (binnen 48 werkuren) om uw aanvraag te verduidelijken, daarna nemen vakmensen uit uw regio contact op voor een gratis en vrijblijvende offerte.",
+    r1: "Gratis en vrijblijvend", r2: "Uw gegevens dienen enkel voor uw offerteaanvraag", r3: "Antwoord per telefoon of e-mail", r4: "Beschermde gegevens",
+    rassure: "Een adviseur belt u, meestal binnen 48 werkuren, om uw aanvraag te verduidelijken, daarna nemen vakmensen uit uw regio contact op voor een gratis en vrijblijvende offerte.",
     err: {
       besoin: "Kies hierboven een antwoord.", cp: "De postcode heeft 4 cijfers. Voorbeeld: 1050.", zone: "Wij werken enkel in Brussel en Wallonië.",
       commune: "De naam van uw gemeente ontbreekt.", tel: "Er ontbreken cijfers in het telefoonnummer. Voorbeeld: 0470 12 34 56.", prenom: "Uw voornaam ontbreekt.", nom: "Uw familienaam ontbreekt.",
       email: "Het e-mailadres is onvolledig. Het moet @ en een punt bevatten. Voorbeeld: marie.peeters@gmail.com.", adresse: "Uw straat en huisnummer ontbreken.", adresseNum: "Het huisnummer ontbreekt.", desc: "Schrijf minstens één korte zin (minimum 10 letters).",
-      consent: "Vink dit vakje aan: zonder uw akkoord kunnen wij uw aanvraag niet versturen.", q: "Kies een antwoord. Twijfelt u, kies dan « Ik weet het niet ».", q2: "Kies een antwoord.", telVide: "Uw telefoonnummer ontbreekt. Voorbeeld: 0470 12 34 56.", serveur: "Verzenden is niet gelukt. Er is niets gewist: druk zo dadelijk opnieuw op de knop.",
+      consent: "Vink dit vakje aan: zonder uw akkoord kunnen wij uw aanvraag niet versturen.", q: "Kies een antwoord. Twijfelt u, kies dan « Ik weet het niet ».", q2: "Kies een antwoord.", telVide: "Uw telefoonnummer ontbreekt. Voorbeeld: 0470 12 34 56.", serveur: "Verzenden is niet gelukt. Er is niets gewist: druk zo dadelijk opnieuw op de knop.", limite: "Wij ontvingen al meerdere aanvragen met dit nummer. U hoeft niet opnieuw te beginnen: een adviseur belt u.",
     },
     aide: { cp: "Voorbeeld: 1050 (4 cijfers)", tel: "Voorbeeld: 0470 12 34 56", email: "Voorbeeld: marie.peeters@gmail.com", adresse: "Voorbeeld: Wetstraat 16", desc: "Voorbeeld: Zwarte vlekken op het plafond van de badkamer." },
     suggestion: "Bedoelde u", merciT: "Bedankt. Uw aanvraag is verstuurd.", merci: [
-      "Een adviseur belt u binnen 48 werkuren. Hij controleert uw aanvraag met u.",
+      "Een adviseur belt u, meestal binnen 48 werkuren. Hij controleert uw aanvraag met u.",
       "Daarna nemen vakmensen uit uw regio contact op voor een offerte.",
       "U vergelijkt de offertes. Gratis en vrijblijvend.",
     ], merciTel: "Belangrijk: neem op, ook als u het nummer niet kent. Zonder dit gesprek kan uw aanvraag niet worden doorgegeven.",
@@ -100,6 +100,7 @@ export default function DevisBobex({ locale, compact = false, id, secours = fals
   const [cache, setCache] = useState(false);
   const racine = useRef<HTMLDivElement>(null);
   const charge = useRef(false);
+  const debut = useRef(0); // heure d'affichage du formulaire : un envoi en moins de 4 s est refusé (robots)
   const rid = useId().replace(/[^a-zA-Z0-9]/g, "");
   const uid = id || "dv" + rid;
 
@@ -107,6 +108,7 @@ export default function DevisBobex({ locale, compact = false, id, secours = fals
     try { const g = JSON.parse(sessionStorage.getItem(CLE) || "null"); if (g && typeof g === "object") setS({ ...VIDE, ...g, etape: g.etape === 3 ? 1 : g.etape, consent: false }); } catch { /* rien */ }
     if (secours && Array.from(document.querySelectorAll<HTMLElement>("[data-devis]")).some((el) => el !== racine.current && el.offsetParent !== null)) setCache(true);
     charge.current = true;
+    debut.current = Date.now();
   }, [locale, secours]);
   useEffect(() => { if (charge.current) try { sessionStorage.setItem(CLE, JSON.stringify({ ...s, consent: false })); } catch { /* rien */ } }, [s]);
 
@@ -184,11 +186,12 @@ export default function DevisBobex({ locale, compact = false, id, secours = fals
         body: JSON.stringify({
           langue: lang, besoin: besoin ? besoin[lang] : "", typeId, extras, codePostal: s.cp, commune: s.commune.trim(), telephone: s.tel,
           prenom: s.prenom.trim(), nom: s.nom.trim(), email: s.email.trim(), adresse: s.adresse.trim(), remarques: s.desc.trim().slice(0, 900),
-          promoOptin: s.promo, page: location.pathname, website: (racine.current?.querySelector<HTMLInputElement>("input[name=website]")?.value || ""),
+          promoOptin: s.promo, page: location.pathname, dureeMs: Date.now() - (debut.current || Date.now()), website: (racine.current?.querySelector<HTMLInputElement>("input[name=website]")?.value || ""),
           consentement: { accepte: s.consent, texte: t.consent, version: POLITIQUE_VERSION, url: location.href, horodatage: new Date().toISOString(), userAgent: navigator.userAgent.slice(0, 200) },
         }),
       });
       const j = await r.json().catch(() => ({}));
+      if (r.status === 429) { setErrServeur(t.err.limite); return; }
       if (!r.ok || !j.ok) throw new Error("ko");
       suivi("devis-envoye", { besoin: s.besoin }); sessionStorage.removeItem(CLE);
       setS({ ...VIDE, etape: 3 }); setVu({});
