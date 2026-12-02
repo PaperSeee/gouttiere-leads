@@ -34,12 +34,20 @@
 .recap { font-size: 17px; color: #374151; margin: 0; }
 .lien { background: none; border: 0; padding: 0; font: inherit; font-size: 18px; font-weight: 700; color: #111827; text-decoration: underline; cursor: pointer; }
 .sug { font-size: 18px; margin: 0; color: #111827; background: #fffbeb; border-radius: 6px; padding: 8px 10px; }
-.check { display: grid; grid-template-columns: 32px 1fr; gap: 12px; align-items: start; }
-.check input { width: 30px; height: 30px; margin: 2px 0 0; accent-color: var(--bx-a); cursor: pointer; }
-.check label { font-size: 17px; font-weight: 400; color: #111827; cursor: pointer; }
-.liens { margin: 0 0 0 44px; font-size: 17px; }
+/* Cases à cocher (02/12 soir) : la ligne entière (case + texte) est un <label> cliquable ; case dessinée à 28 px.
+   « .f input » (champs texte : min-height 56 px, padding) ne doit pas s'appliquer à la case : sinon la case native
+   n'est dessinée qu'à 13 px. Sélecteurs plus précis + appearance:none pour la même taille sur tous les navigateurs. */
+.box .check { display: grid; grid-template-columns: 28px 1fr; gap: 14px; align-items: start; padding: 10px 12px; margin: 0 -12px; border-radius: 10px; cursor: pointer; font-size: 17px; font-weight: 400; color: #111827; line-height: 1.45; }
+.box .check:hover { background: #f3f4f6; }
+.box .check input[type="checkbox"] { -webkit-appearance: none; appearance: none; flex: none; width: 28px; height: 28px; min-height: 0; min-width: 28px; margin: 0; padding: 0; border: 3px solid #374151; border-radius: 6px; background: #fff; cursor: pointer; display: grid; place-content: center; }
+.box .check input[type="checkbox"]:checked { background: var(--bx-a) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 20px 20px no-repeat; border-color: var(--bx-a); }
+.box .check input[type="checkbox"]:focus-visible { outline: 3px solid #111827; outline-offset: 3px; }
+.box .check input[type="checkbox"][aria-invalid="true"] { border-color: #b91c1c; }
+.check > span { cursor: pointer; }
+@media (forced-colors: active) { .box .check input[type="checkbox"] { -webkit-appearance: auto; appearance: auto; } }
+.liens { margin: 0 0 0 42px; font-size: 17px; }
 .liens a { color: #111827; text-decoration: underline; display: inline-block; padding: 6px 0; }
-.promo label { color: #374151; }
+.box .promo, .box .promo > span { color: #374151; }
 .hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; opacity: 0; }
 .merci { display: grid; gap: 16px; }
 .merci ol { margin: 0; padding-left: 26px; display: grid; gap: 10px; font-size: 18px; }

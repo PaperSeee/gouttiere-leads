@@ -26,7 +26,7 @@ const T = {
       besoin: "Choisissez une réponse ci-dessus.", cp: "Le code postal a 4 chiffres. Exemple : 1050.", zone: "Nous couvrons seulement Bruxelles et la Wallonie.",
       commune: "Il manque le nom de votre commune.", tel: "Il manque des chiffres au numéro de téléphone. Exemple : 0470 12 34 56.", prenom: "Il manque votre prénom.", nom: "Il manque votre nom de famille.",
       email: "L'adresse e-mail est incomplète. Elle doit contenir @ et un point. Exemple : marie.dupont@gmail.com.", adresse: "Il manque votre rue et votre numéro.", adresseNum: "Il manque le numéro de la maison.", desc: "Écrivez au moins une phrase courte (10 lettres minimum).",
-      consent: "Cochez cette case : sans votre accord, nous ne pouvons pas envoyer votre demande.", q: "Choisissez une réponse. Si vous hésitez, prenez « Je ne sais pas ».", q2: "Choisissez une réponse.", telVide: "Il manque votre numéro de téléphone. Exemple : 0470 12 34 56.", serveur: "L'envoi n'a pas marché. Rien n'est effacé : appuyez à nouveau sur le bouton dans un instant.", limite: "Nous avons déjà reçu plusieurs demandes avec ce numéro. Inutile de recommencer : un conseiller vous téléphone.",
+      consent: "Cochez cette case : sans votre accord, nous ne pouvons pas envoyer votre demande.", q: "Choisissez une réponse. Si vous hésitez, prenez « Je ne sais pas ».", q2: "Choisissez une réponse.", telVide: "Il manque votre numéro de téléphone. Exemple : 0470 12 34 56.", serveur: "L'envoi n'a pas marché. Rien n'est effacé : appuyez à nouveau sur le bouton dans un instant.", limite: "Nous avons déjà reçu plusieurs demandes avec ce numéro. Inutile de recommencer : un conseiller vous téléphone.", plafond: "Trop de demandes sont parties aujourd'hui depuis cette connexion internet : celle-ci n'a pas été enregistrée. Rien n'est effacé : réessayez demain, ou depuis une autre connexion (par exemple les données mobiles de votre téléphone).",
     },
     aide: { cp: "Exemple : 1050 (4 chiffres)", tel: "Exemple : 0470 12 34 56", email: "Exemple : marie.dupont@gmail.com", adresse: "Exemple : Rue de la Loi 16", desc: "Exemple : Taches noires au plafond de la salle de bain." },
     suggestion: "Vouliez-vous dire", merciT: "Merci. Votre demande est bien envoyée.", merci: [
@@ -49,7 +49,7 @@ const T = {
       besoin: "Kies hierboven een antwoord.", cp: "De postcode heeft 4 cijfers. Voorbeeld: 1050.", zone: "Wij werken enkel in Brussel en Wallonië.",
       commune: "De naam van uw gemeente ontbreekt.", tel: "Er ontbreken cijfers in het telefoonnummer. Voorbeeld: 0470 12 34 56.", prenom: "Uw voornaam ontbreekt.", nom: "Uw familienaam ontbreekt.",
       email: "Het e-mailadres is onvolledig. Het moet @ en een punt bevatten. Voorbeeld: marie.peeters@gmail.com.", adresse: "Uw straat en huisnummer ontbreken.", adresseNum: "Het huisnummer ontbreekt.", desc: "Schrijf minstens één korte zin (minimum 10 letters).",
-      consent: "Vink dit vakje aan: zonder uw akkoord kunnen wij uw aanvraag niet versturen.", q: "Kies een antwoord. Twijfelt u, kies dan « Ik weet het niet ».", q2: "Kies een antwoord.", telVide: "Uw telefoonnummer ontbreekt. Voorbeeld: 0470 12 34 56.", serveur: "Verzenden is niet gelukt. Er is niets gewist: druk zo dadelijk opnieuw op de knop.", limite: "Wij ontvingen al meerdere aanvragen met dit nummer. U hoeft niet opnieuw te beginnen: een adviseur belt u.",
+      consent: "Vink dit vakje aan: zonder uw akkoord kunnen wij uw aanvraag niet versturen.", q: "Kies een antwoord. Twijfelt u, kies dan « Ik weet het niet ».", q2: "Kies een antwoord.", telVide: "Uw telefoonnummer ontbreekt. Voorbeeld: 0470 12 34 56.", serveur: "Verzenden is niet gelukt. Er is niets gewist: druk zo dadelijk opnieuw op de knop.", limite: "Wij ontvingen al meerdere aanvragen met dit nummer. U hoeft niet opnieuw te beginnen: een adviseur belt u.", plafond: "Vandaag werden te veel aanvragen verstuurd via deze internetverbinding: deze aanvraag is niet geregistreerd. Er is niets gewist: probeer het morgen opnieuw, of via een andere verbinding (bijvoorbeeld de mobiele data van uw telefoon).",
     },
     aide: { cp: "Voorbeeld: 1050 (4 cijfers)", tel: "Voorbeeld: 0470 12 34 56", email: "Voorbeeld: marie.peeters@gmail.com", adresse: "Voorbeeld: Wetstraat 16", desc: "Voorbeeld: Zwarte vlekken op het plafond van de badkamer." },
     suggestion: "Bedoelde u", merciT: "Bedankt. Uw aanvraag is verstuurd.", merci: [
@@ -97,7 +97,9 @@ export default function DevisBobex({ locale, compact = false, id, secours = fals
   const [communes, setCommunes] = useState<string[]>([]);
   const [envoi, setEnvoi] = useState(false);
   const [errServeur, setErrServeur] = useState("");
-  const [cache, setCache] = useState(false);
+  // Formulaire de secours : absent du HTML servi (sinon 2 formulaires dans les pages qui ont déjà le leur) ; affiché
+  // après chargement seulement si la page n'a pas d'autre formulaire visible (vérifié à chaque changement de page).
+  const [cache, setCache] = useState(secours);
   const racine = useRef<HTMLDivElement>(null);
   const charge = useRef(false);
   const debut = useRef(0); // heure d'affichage du formulaire : un envoi en moins de 4 s est refusé (robots)
@@ -106,10 +108,15 @@ export default function DevisBobex({ locale, compact = false, id, secours = fals
 
   useEffect(() => {
     try { const g = JSON.parse(sessionStorage.getItem(CLE) || "null"); if (g && typeof g === "object") setS({ ...VIDE, ...g, etape: g.etape === 3 ? 1 : g.etape, consent: false }); } catch { /* rien */ }
-    if (secours && Array.from(document.querySelectorAll<HTMLElement>("[data-devis]")).some((el) => el !== racine.current && el.offsetParent !== null)) setCache(true);
     charge.current = true;
     debut.current = Date.now();
   }, [locale, secours]);
+  useEffect(() => {
+    if (!secours) return;
+    const autre = Array.from(document.querySelectorAll<HTMLElement>("[data-devis]")).some((el) => el !== racine.current && el.offsetParent !== null);
+    setCache(autre);
+    if (!autre) debut.current = Date.now();
+  }, [secours, chemin]);
   useEffect(() => { if (charge.current) try { sessionStorage.setItem(CLE, JSON.stringify({ ...s, consent: false })); } catch { /* rien */ } }, [s]);
 
   const besoin = CFG.besoins.find((b) => b.id === s.besoin);
@@ -191,7 +198,7 @@ export default function DevisBobex({ locale, compact = false, id, secours = fals
         }),
       });
       const j = await r.json().catch(() => ({}));
-      if (r.status === 429) { setErrServeur(t.err.limite); return; }
+      if (r.status === 429) { setErrServeur(j.erreur === "plafond" ? t.err.plafond : t.err.limite); return; }
       if (!r.ok || !j.ok) throw new Error("ko");
       suivi("devis-envoye", { besoin: s.besoin }); sessionStorage.removeItem(CLE);
       setS({ ...VIDE, etape: 3 }); setVu({});
@@ -297,18 +304,18 @@ export default function DevisBobex({ locale, compact = false, id, secours = fals
             {montre("desc")}
           </div>
           <div className={st.f} data-k="consent">
-            <div className={st.check}>
+            <label className={st.check} htmlFor={`${uid}-consent`}>
               <input type="checkbox" id={`${uid}-consent`} checked={s.consent} onChange={(e) => maj({ consent: e.target.checked })}
                 aria-invalid={vu.consent && err.consent ? true : undefined} aria-describedby={vu.consent && err.consent ? errId("consent") : undefined} />
-              <label htmlFor={`${uid}-consent`}>{t.consent}</label>
-            </div>
+              <span>{t.consent}</span>
+            </label>
             <p className={st.liens}><a href={CFG.politiqueBobex[lang]} target="_blank" rel="noopener nofollow">{t.politique}</a> · <a href={CFG.viePrivee[lang]} target="_blank" rel="noopener">{lang === "nl" ? "Ons privacybeleid" : "Notre politique de confidentialité"}</a></p>
             {montre("consent")}
           </div>
-          <div className={`${st.check} ${st.promo}`}>
+          <label className={`${st.check} ${st.promo}`} htmlFor={`${uid}-promo`}>
             <input type="checkbox" id={`${uid}-promo`} checked={s.promo} onChange={(e) => maj({ promo: e.target.checked })} />
-            <label htmlFor={`${uid}-promo`}>{t.promo}</label>
-          </div>
+            <span>{t.promo}</span>
+          </label>
           <input type="text" name="website" tabIndex={-1} autoComplete="off" className={st.hp} aria-hidden="true" />
           {errServeur ? <p className={st.err} role="alert"><Icone /> <span>{errServeur}</span></p> : null}
           <p className={st.note}>{t.rassure}</p>
