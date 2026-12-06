@@ -1,7 +1,10 @@
 // Réglages du formulaire de devis pour ce site (02/12/2026). Besoins de l'étape 1 → catégorie (type.id) et réponses
-// déjà connues (preset). Les autres fichiers du formulaire sont communs aux 11 sites : ~/leads-bruxelles/bobex/kit/.
-export type Besoin = { id: string; fr: string; nl: string; typeId: string; preset?: Record<string, string[]> };
-const CFG: { site: string; accent: string; besoins: Besoin[]; politiqueBobex: { fr: string; nl: string }; viePrivee: { fr: string; nl: string } } = {
+// déjà connues (preset). mots / deduire (06/12/2026) : le formulaire coche le besoin et ces réponses d'après l'adresse
+// de la page (début de morceau d'adresse, sans accent ; script ~/leads-bruxelles/bobex/kit/maj-bobex-site.py).
+// Les autres fichiers du formulaire sont communs aux 11 sites : ~/leads-bruxelles/bobex/kit/.
+export type Besoin = { id: string; fr: string; nl: string; typeId: string; preset?: Record<string, string[]>; mots?: string[] };
+export type Deduction = { mots: string[]; rep: Record<string, string[]> };
+const CFG: { site: string; accent: string; besoins: Besoin[]; deduire?: Deduction[]; politiqueBobex: { fr: string; nl: string }; viePrivee: { fr: string; nl: string } } = {
   "site": "nettoyage-gouttieres-bruxelles.be",
   "accent": "#0369a1",
   "besoins": [
@@ -14,7 +17,15 @@ const CFG: { site: string; accent: string; besoins: Besoin[]; politiqueBobex: { 
         "XML_extra_radio3": [
           "1"
         ]
-      }
+      },
+      "mots": [
+        "nettoyage",
+        "debouchage",
+        "reparation",
+        "demoussage",
+        "corniche",
+        "protection"
+      ]
     },
     {
       "id": "regulier",
@@ -25,7 +36,11 @@ const CFG: { site: string; accent: string; besoins: Besoin[]; politiqueBobex: { 
         "XML_extra_radio3": [
           "2"
         ]
-      }
+      },
+      "mots": [
+        "contrat",
+        "entretien"
+      ]
     },
     {
       "id": "conseil",

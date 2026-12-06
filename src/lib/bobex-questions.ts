@@ -5,7 +5,8 @@
 // quand Bobex propose « Je ne sais pas / conseillez-moi ». Fichier commun aux 11 sites : ne pas éditer site par site
 // (source : ~/leads-bruxelles/bobex/kit/).
 export type Choix = { v: string; fr: string; nl: string };
-export type Question = { champ: string; multi?: boolean; fr: string; nl: string; choix: Choix[]; def?: string };
+// nsp = le formulaire ajoute « Je ne sais pas » (Bobex n'a pas cette réponse : rien n'est envoyé pour ce champ, 06/12/2026).
+export type Question = { champ: string; multi?: boolean; fr: string; nl: string; choix: Choix[]; def?: string; nsp?: boolean };
 
 const quand3 = (a: string, b: string, c: string, an: string, bn: string, cn: string): Choix[] => [
   { v: "1", fr: a, nl: an }, { v: "2", fr: b, nl: bn }, { v: "3", fr: c, nl: cn },
@@ -116,7 +117,7 @@ export const QUESTIONS: Record<string, Question[]> = {
   ],
   // Nettoyage de gouttières
   "100119": [
-    { champ: "XML_extra_radio", fr: "Combien de gouttières souhaitez-vous faire nettoyer ?", nl: "Hoeveel dakgoten?", choix: [
+    { champ: "XML_extra_radio", nsp: true, fr: "Combien de gouttières souhaitez-vous faire nettoyer ?", nl: "Hoeveel dakgoten?", choix: [
       { v: "1", fr: "1 à 4", nl: "1 tot 4" }, { v: "2", fr: "5 à 8", nl: "5 tot 8" }, { v: "3", fr: "Plus de 8", nl: "Meer dan 8" },
     ] },
     { champ: "XML_extra_radio2", fr: "Quel type d'habitation possédez-vous ?", nl: "Welk type woning?", choix: [
@@ -134,7 +135,7 @@ export const QUESTIONS: Record<string, Question[]> = {
       { v: "2", fr: "Double vitrage (standard)", nl: "Dubbel glas (standaard)" }, { v: "3", fr: "Vitrage de contrôle solaire", nl: "Zonwerend glas" },
       { v: "4", fr: "Je ne sais pas, je souhaite des conseils", nl: "Ik weet het niet, ik wil advies" },
     ] },
-    { champ: "XML_extra_radio2", fr: "De combien de vitrages s'agit-il ?", nl: "Om hoeveel ruiten gaat het?", choix: [
+    { champ: "XML_extra_radio2", nsp: true, fr: "De combien de vitrages s'agit-il ?", nl: "Om hoeveel ruiten gaat het?", choix: [
       { v: "1", fr: "1 - 2", nl: "1 - 2" }, { v: "2", fr: "3 - 4", nl: "3 - 4" }, { v: "3", fr: "5 - 9", nl: "5 - 9" }, { v: "4", fr: "10 - 15", nl: "10 - 15" }, { v: "5", fr: "Plus de 15", nl: "Meer dan 15" },
     ] },
     { champ: "XML_extra_radio4", fr: "Quel est le délai d'exécution souhaité ?", nl: "Gewenste termijn?", choix: quand3("Dès que possible", "Dans les 3 mois", "Dans les 6 mois", "Zo snel mogelijk", "Binnen 3 maanden", "Binnen 6 maanden") },
@@ -195,4 +196,23 @@ export const QUESTIONS: Record<string, Question[]> = {
     { champ: "XML_extra_radio3", fr: "Quand voulez-vous assainir la citerne?", nl: "Wanneer wilt u de tank saneren?", choix: quand3("Dès que possible", "Dans un délai de 2 à 4 mois", "Dans un délai de 5 à 7 mois", "Zo snel mogelijk", "Binnen 2 tot 4 maanden", "Binnen 5 tot 7 maanden") },
   ],
   // Citerne de gaz
+};
+
+// Phrases toutes faites de la description (06/12/2026) : un appui ajoute la phrase, un 2e appui la retire.
+// Elles aident à décrire sans taper ; la description reste facultative (une description est composée à partir des
+// réponses si la personne n'écrit rien).
+export const PHRASES: Record<string, { fr: string; nl: string }[]> = {
+  "11461": [{ fr: "Taches noires (moisissures) sur les murs ou au plafond", nl: "Zwarte vlekken (schimmel) op muren of plafond" }, { fr: "Odeur d'humidité ou de moisi", nl: "Vochtgeur of muffe geur" }, { fr: "Peinture ou papier peint qui se décolle", nl: "Verf of behang dat loskomt" }, { fr: "Dépôt blanc (salpêtre) au bas des murs", nl: "Witte aanslag (salpeter) onderaan de muren" }, { fr: "Buée sur les fenêtres le matin", nl: "Condens op de ramen 's ochtends" }, { fr: "Cave humide", nl: "Vochtige kelder" }],
+  "12009": [{ fr: "Le disjoncteur saute souvent", nl: "De zekering springt vaak" }, { fr: "Plus de courant dans une partie de la maison", nl: "Geen stroom in een deel van het huis" }, { fr: "Contrôle RGIE pour une vente ou une location", nl: "AREI-keuring voor verkoop of verhuur" }, { fr: "Remplacer le tableau électrique", nl: "Zekeringkast vervangen" }, { fr: "Ajouter des prises ou des lampes", nl: "Stopcontacten of lichtpunten bijplaatsen" }, { fr: "Prise ou interrupteur qui chauffe", nl: "Stopcontact of schakelaar wordt warm" }],
+  "11386": [{ fr: "Climatiser une chambre", nl: "Een slaapkamer koelen" }, { fr: "Climatiser plusieurs pièces", nl: "Meerdere kamers koelen" }, { fr: "Remplacer un ancien appareil", nl: "Een oud toestel vervangen" }, { fr: "Chauffer et rafraîchir avec le même appareil", nl: "Verwarmen en koelen met hetzelfde toestel" }, { fr: "C'est pour un appartement", nl: "Het is voor een appartement" }, { fr: "C'est pour une maison", nl: "Het is voor een huis" }],
+  "100061": [{ fr: "Garage ou allée privée", nl: "Garage of eigen oprit" }, { fr: "Parking d'immeuble (copropriété)", nl: "Parking van een gebouw (mede-eigendom)" }, { fr: "Voiture 100 % électrique", nl: "Volledig elektrische wagen" }, { fr: "Voiture hybride rechargeable", nl: "Plug-in hybride wagen" }, { fr: "Je voudrais connaître les primes", nl: "Ik wil de premies kennen" }, { fr: "Je ne connais pas la puissance de mon compteur", nl: "Ik ken het vermogen van mijn meter niet" }],
+  "30007": [{ fr: "Plus de chauffage ni d'eau chaude", nl: "Geen verwarming en geen warm water" }, { fr: "La chaudière se met en sécurité", nl: "De ketel valt in veiligheid" }, { fr: "Problème de pression de la chaudière", nl: "Probleem met de druk van de ketel" }, { fr: "Entretien obligatoire de la chaudière", nl: "Verplicht ketelonderhoud" }, { fr: "Chaudière de plus de 15 ans", nl: "Ketel ouder dan 15 jaar" }, { fr: "Radiateurs froids ou bruyants", nl: "Koude of lawaaierige radiatoren" }],
+  "100119": [{ fr: "Gouttières bouchées par les feuilles", nl: "Dakgoten verstopt door bladeren" }, { fr: "L'eau déborde quand il pleut", nl: "Het water loopt over als het regent" }, { fr: "Tuyau de descente bouché", nl: "Regenpijp verstopt" }, { fr: "Mousse sur le toit", nl: "Mos op het dak" }, { fr: "Maison avec un ou plusieurs étages", nl: "Huis met een of meer verdiepingen" }, { fr: "À faire chaque année", nl: "Elk jaar te doen" }],
+  "100102": [{ fr: "Vitre cassée à remplacer", nl: "Gebroken ruit vervangen" }, { fr: "Double vitrage embué", nl: "Aangedampt dubbel glas" }, { fr: "Remplacer du simple vitrage", nl: "Enkel glas vervangen" }, { fr: "Vitrine de magasin", nl: "Winkeletalage" }, { fr: "Fenêtre de toit", nl: "Dakraam" }, { fr: "Je connais les mesures approximatives", nl: "Ik ken ongeveer de afmetingen" }],
+  "100085": [{ fr: "WC bouché", nl: "Verstopt toilet" }, { fr: "Évier qui ne s'écoule plus", nl: "Gootsteen loopt niet meer weg" }, { fr: "Douche ou baignoire bouchée", nl: "Douche of bad verstopt" }, { fr: "Mauvaises odeurs d'égout", nl: "Slechte rioolgeur" }, { fr: "L'eau remonte dans la cave", nl: "Water komt omhoog in de kelder" }, { fr: "C'est urgent", nl: "Het is dringend" }],
+  "100036": [{ fr: "Après un décès (succession)", nl: "Na een overlijden (nalatenschap)" }, { fr: "Déménagement ou vente de la maison", nl: "Verhuis of verkoop van het huis" }, { fr: "Meubles et objets encombrants", nl: "Meubels en grofvuil" }, { fr: "Cave ou grenier plein", nl: "Volle kelder of zolder" }, { fr: "Logement à l'étage sans ascenseur", nl: "Woning op verdieping zonder lift" }, { fr: "Certains objets peuvent être repris", nl: "Sommige voorwerpen mogen worden overgenomen" }],
+  "100049": [{ fr: "Porte claquée, clés à l'intérieur", nl: "Deur dichtgevallen, sleutels binnen" }, { fr: "Clés perdues ou volées", nl: "Sleutels verloren of gestolen" }, { fr: "Serrure cassée ou bloquée", nl: "Slot kapot of geblokkeerd" }, { fr: "Changer le cylindre", nl: "Cilinder vervangen" }, { fr: "Après un cambriolage", nl: "Na een inbraak" }, { fr: "Installer une porte blindée", nl: "Veiligheidsdeur plaatsen" }],
+  "100016": [{ fr: "Contrôle obligatoire de la citerne", nl: "Verplichte keuring van de tank" }, { fr: "Vente de la maison", nl: "Verkoop van het huis" }, { fr: "Odeur de mazout ou fuite", nl: "Stookoliegeur of lek" }, { fr: "Nettoyage de la citerne", nl: "Reiniging van de tank" }, { fr: "Citerne enterrée", nl: "Ingegraven tank" }, { fr: "Citerne en cave", nl: "Tank in de kelder" }],
+  "100044": [{ fr: "Je passe au gaz ou à la pompe à chaleur", nl: "Ik schakel over op gas of warmtepomp" }, { fr: "Vente de la maison", nl: "Verkoop van het huis" }, { fr: "Citerne enterrée dans le jardin", nl: "Ingegraven tank in de tuin" }, { fr: "Citerne en cave", nl: "Tank in de kelder" }, { fr: "Remplir la citerne (sable ou mousse)", nl: "Tank opvullen (zand of schuim)" }, { fr: "Enlever complètement la citerne", nl: "Tank volledig verwijderen" }],
+  "11426": [{ fr: "Plus de chauffage ni d'eau chaude", nl: "Geen verwarming en geen warm water" }, { fr: "La chaudière se met en sécurité", nl: "De ketel valt in veiligheid" }, { fr: "Problème de pression de la chaudière", nl: "Probleem met de druk van de ketel" }, { fr: "Entretien obligatoire de la chaudière", nl: "Verplicht ketelonderhoud" }, { fr: "Chaudière de plus de 15 ans", nl: "Ketel ouder dan 15 jaar" }, { fr: "Radiateurs froids ou bruyants", nl: "Koude of lawaaierige radiatoren" }],
 };
