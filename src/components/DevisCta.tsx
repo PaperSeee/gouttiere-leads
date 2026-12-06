@@ -27,6 +27,8 @@ export default function DevisCta({ className, style, children, nl, court }: { cl
 }
 
 // La barre se cache quand un formulaire est à l'écran (elle cachait le bas du formulaire et faisait doublon, 06/12/2026).
+// Seuils larges (06/12 soir) : dès que le haut d'un formulaire entre dans l'écran, la barre s'efface — sinon, quand le
+// formulaire commence à 690-780 px sur un écran de 844 px, elle restait affichée par-dessus la première question.
 export function DevisBar() {
   const [cache, setCache] = useState(false);
   useEffect(() => {
@@ -37,7 +39,7 @@ export function DevisBar() {
       setCache(Array.from(document.querySelectorAll<HTMLElement>("[data-devis]")).some((el) => {
         if (el.offsetParent === null) return false;
         const r = el.getBoundingClientRect();
-        return r.top < h * 0.8 && r.bottom > h * 0.2;
+        return r.top < h - 20 && r.bottom > 20;
       }));
     };
     const plusTard = () => { if (!attente) attente = window.requestAnimationFrame(voir); };
