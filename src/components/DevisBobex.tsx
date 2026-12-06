@@ -8,10 +8,14 @@
 // suggestions de rues du code postal (fichiers /rues/<cp>.json tirés de BeST Address, données ouvertes).
 // Mesure Umami sans donnée personnelle : devis-debut, devis-etape-2, devis-erreur {champ}, devis-envoye, devis-abandon {etape}.
 // Envoi : POST /api/devis (route du site) → relais (copie cockpit + envoi au partenaire). Aucune copie Make / Google Sheet.
+// Mobile (06/12/2026 soir) : <DevisBobex haut compact /> posé sous le H1 + 1er paragraphe, affiché seulement < 768 px. Le
+// pré-remplissage d'après l'adresse est calculé dès le rendu serveur (codes postaux importés, plus de fetch) : le formulaire
+// arrive rempli, sans saut de mise en page. Le formulaire « secours » du bas devient alors un bouton qui remonte au formulaire.
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import CFG from "@/lib/bobex-site";
 import { QUESTIONS, PHRASES, type Question } from "@/lib/bobex-questions";
+import CPS from "@/lib/bobex-cp.json";
 import st from "./Devis.module.css";
 
 type L = "fr" | "nl";
@@ -92,8 +96,8 @@ const FAUTES: Record<string, string> = {
   "live.fr.": "live.fr", "icloud.co": "icloud.com", "iclod.com": "icloud.com", "proximus.de": "proximus.be",
 };
 const suggestion = (e: string) => { const m = e.trim().toLowerCase().match(/^([^@\s]+)@([^@\s]+)$/); return m && FAUTES[m[2]] ? `${m[1]}@${FAUTES[m[2]]}` : null; };
-let CP_CACHE: Record<string, string[]> | null = null;
-const chargerCp = () => (CP_CACHE ? Promise.resolve(CP_CACHE) : fetch("/bobex-cp.json").then((r) => r.json()).then((j: Record<string, string[]>) => (CP_CACHE = j)));
+// Codes postaux → communes (bpost), dans le code : le pré-remplissage est connu dès le rendu serveur (pas de saut de page).
+const CP_TOUS = CPS as Record<string, string[]>;
 const CLE = "devis-memoire-v2"; // localStorage, sur l'appareil du visiteur seulement (rien n'est envoyé avant le clic « Envoyer »)
 const MEMOIRE_MS = 30 * 24 * 3600 * 1000;
 const NSP = "nsp"; // « Je ne sais pas » ajouté par le formulaire : jamais envoyé au partenaire (le relais ne garde que des numéros)
@@ -151,20 +155,35 @@ function besoinDe(chemin: string): { besoin: string; rep: Record<string, string[
   for (const r of CFG.deduire || []) if (r.mots.some((m) => contient(c, m))) for (const [k, v] of Object.entries(r.rep)) if (!rep[k]) rep[k] = v;
   return { besoin: b?.id || "", rep };
 }
+// État de départ d'après la page seule (identique côté serveur et navigateur) ; la mémoire locale est lue ensuite.
+function depart(chemin: string, cpPage?: string, besoinPage?: string): { s: Etat; pre: boolean } {
+  const s: Etat = { ...VIDE };
+  let pre = false;
+  const d = besoinDe(chemin);
+  const bp = besoinPage && CFG.besoins.some((b) => b.id === besoinPage) ? besoinPage : d.besoin;
+  if (bp) { s.besoin = bp; pre = true; }
+  if (Object.keys(d.rep).length) { s.rep = { ...d.rep }; pre = true; }
+  const viaProp = cpPage && /^\d{4}$/.test(cpPage) ? cpPage : "";
+  const l = viaProp ? { cp: viaProp, commune: (CP_TOUS[viaProp] || [])[0] || "" } : lieuDe(chemin, CP_TOUS);
+  if (l && enZone(l.cp)) { s.cp = l.cp; s.commune = l.commune; pre = true; }
+  return { s, pre };
+}
 
-// secours = formulaire posé en bas de chaque page par le layout : il s'efface si la page a déjà son propre formulaire.
+// secours = formulaire posé en bas de chaque page par le layout : si la page a déjà un formulaire visible, il laisse la place à
+// un bouton « Demander mes devis » (mobile) qui remonte à ce formulaire.
+// haut = formulaire posé sous le H1 + 1er paragraphe, visible seulement sur mobile (< 768 px).
 // cp / besoin : à passer par une page qui connaît mieux que son adresse (facultatif).
-export default function DevisBobex({ locale, compact = false, id, secours = false, cp: cpPage, besoin: besoinPage }: { locale?: string; compact?: boolean; id?: string; secours?: boolean; cp?: string; besoin?: string }) {
+export default function DevisBobex({ locale, compact = false, id, secours = false, haut = false, cp: cpPage, besoin: besoinPage }: { locale?: string; compact?: boolean; id?: string; secours?: boolean; haut?: boolean; cp?: string; besoin?: string }) {
   const chemin = usePathname();
   const lang: L = locale === "nl" || locale === "fr" ? locale : /^\/nl(\/|$)/.test(chemin || "") ? "nl" : "fr";
   const t = T[lang];
-  const [s, setS] = useState<Etat>(VIDE);
+  const [init] = useState(() => depart(chemin || "", cpPage, besoinPage));
+  const [s, setS] = useState<Etat>(init.s);
   const [vu, setVu] = useState<Record<string, boolean>>({});
-  const [communes, setCommunes] = useState<string[]>([]);
   const [rues, setRues] = useState<string[]>([]);
   const [envoi, setEnvoi] = useState(false);
   const [errServeur, setErrServeur] = useState("");
-  const [pre, setPre] = useState(false); // quelque chose a été rempli d'après la page
+  const [pre, setPre] = useState(init.pre); // quelque chose a été rempli d'après la page
   const [memo, setMemo] = useState(false); // quelque chose a été repris de la mémoire locale
   // Formulaire de secours : absent du HTML servi (sinon 2 formulaires dans les pages qui ont déjà le leur) ; affiché
   // après chargement seulement si la page n'a pas d'autre formulaire visible (vérifié à chaque changement de page).
@@ -186,33 +205,43 @@ export default function DevisBobex({ locale, compact = false, id, secours = fals
       else if (m) localStorage.removeItem(CLE);
       sessionStorage.removeItem("devis-bobex-v1"); // ancienne mémoire (onglet seulement)
     } catch { /* stockage refusé : rien */ }
-    const base: Etat = { ...VIDE };
+    const p = depart(chemin || "", cpPage, besoinPage);
+    const base: Etat = { ...p.s };
+    touche.current.clear();
     if (g) {
       for (const k of GARDES) if (g[k] !== undefined && g[k] !== "") { (base as Record<string, unknown>)[k] = g[k]; touche.current.add(k); }
+      // La commune de la page ne suit pas un code postal repris de la mémoire.
+      if (touche.current.has("cp") && !touche.current.has("commune")) base.commune = "";
       // Revenu peu après (moins de 2 h) en pleine étape 2 : on y retourne directement.
       if (g._etape === 2 && g._t && Date.now() - g._t < 2 * 3600 * 1000) base.etape = 2;
     }
-    const d = besoinDe(chemin || "");
-    let deduit = false;
-    const bp = besoinPage && CFG.besoins.some((b) => b.id === besoinPage) ? besoinPage : d.besoin;
-    if (!base.besoin && bp) { base.besoin = bp; deduit = true; }
-    for (const [k, v] of Object.entries(d.rep)) if (!base.rep[k]) { base.rep = { ...base.rep, [k]: v }; deduit = true; }
     if (base.etape === 2 && !(base.besoin && /^\d{4}$/.test(base.cp) && telBelge(base.tel))) base.etape = 1;
-    setS(base); setMemo(touche.current.size > 0); setPre(deduit);
+    setS(base); setMemo(touche.current.size > 0); setPre(p.pre);
     charge.current = 1;
     debut.current = Date.now();
-    // Commune de la page (fichier des codes postaux) si la personne n'a pas déjà donné son code postal.
-    let fini = false;
-    if (!base.cp) {
-      const viaProp = cpPage && /^\d{4}$/.test(cpPage) ? cpPage : "";
-      chargerCp().then((j) => {
-        if (fini) return;
-        const l = viaProp ? { cp: viaProp, commune: (j[viaProp] || [])[0] || "" } : lieuDe(chemin || "", j);
-        if (l && enZone(l.cp)) { setS((x) => (x.cp ? x : { ...x, cp: l.cp, commune: l.commune })); setPre(true); }
-      }).catch(() => { /* rien */ });
-    }
-    return () => { fini = true; };
   }, [locale, secours, chemin, cpPage, besoinPage]);
+  // Liens « #devis » ordinaires de la page (hors bouton DevisCta) : mènent au premier formulaire visible. Sur mobile, la
+  // section #devis du bas de page peut être masquée au profit du formulaire du haut.
+  useEffect(() => {
+    if (!secours) return;
+    const clic = (e: MouseEvent) => {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      const a = (e.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
+      if (!a) return;
+      let u: URL;
+      try { u = new URL(a.href, location.href); } catch { return; }
+      if (!/^#devis(-rapide)?$/.test(u.hash) || u.pathname !== location.pathname) return;
+      const ancre = document.getElementById(u.hash.slice(1));
+      if (ancre && ancre.offsetParent !== null) return; // la cible est visible : comportement normal
+      const cible = Array.from(document.querySelectorAll<HTMLElement>("[data-devis]")).find((el) => el.offsetParent !== null);
+      if (!cible) return;
+      e.preventDefault();
+      cible.scrollIntoView({ block: "start" });
+      cible.querySelector<HTMLElement>("[data-k] button, [data-k] input")?.focus({ preventScroll: true });
+    };
+    document.addEventListener("click", clic);
+    return () => document.removeEventListener("click", clic);
+  }, [secours]);
   useEffect(() => {
     if (!secours) return;
     const autre = Array.from(document.querySelectorAll<HTMLElement>("[data-devis]")).some((el) => el !== racine.current && el.offsetParent !== null);
@@ -256,19 +285,12 @@ export default function DevisBobex({ locale, compact = false, id, secours = fals
     suivi("devis-debut", { etape: s.etape, prerempli: pre ? "oui" : "non", memoire: memo ? "oui" : "non" });
   };
 
-  // Code postal → commune(s) (fichier public/bobex-cp.json, chargé seulement quand on tape un code postal).
+  // Code postal → commune(s) (bpost, CP_TOUS) : calculé au rendu, sans chargement.
+  const communes = useMemo(() => (/^\d{4}$/.test(s.cp) ? CP_TOUS[s.cp] || [] : []), [s.cp]);
   useEffect(() => {
-    if (!/^\d{4}$/.test(s.cp)) { setCommunes([]); return; }
-    let fini = false;
-    chargerCp().then((j) => {
-      if (fini) return;
-      const l = (j && j[s.cp]) || [];
-      setCommunes(l);
-      if (l.length === 1) maj({ commune: l[0] });
-      else if (l.length > 1 && !l.includes(s.commune)) maj({ commune: "" });
-    }).catch(() => setCommunes([]));
-    return () => { fini = true; };
-  }, [s.cp]); // eslint-disable-line react-hooks/exhaustive-deps
+    if (communes.length === 1 && s.commune !== communes[0]) maj({ commune: communes[0] });
+    else if (communes.length > 1 && s.commune && !communes.includes(s.commune)) maj({ commune: "" });
+  }, [communes]); // eslint-disable-line react-hooks/exhaustive-deps
   // Rues du code postal (BeST Address) : chargées seulement à l'étape 2.
   useEffect(() => {
     if (s.etape !== 2 || !/^\d{4}$/.test(s.cp)) { setRues([]); return; }
@@ -284,7 +306,16 @@ export default function DevisBobex({ locale, compact = false, id, secours = fals
     tel: !s.tel.trim() ? t.err.telVide : !telBelge(s.tel) ? t.err.tel : "",
   };
   // Réponses gardées seulement si elles existent dans cette question (le même nom de champ sert à d'autres catégories).
-  const repDe = (q: Question) => { const r = (s.rep[q.champ] || []).filter((v) => v === NSP ? !!q.nsp : q.choix.some((c) => c.v === v)); return r.length ? r : q.def ? [q.def] : []; };
+  const repDe = (q: Question, x: Etat = s) => { const r = (x.rep[q.champ] || []).filter((v) => v === NSP ? !!q.nsp : q.choix.some((c) => c.v === v)); return r.length ? r : q.def ? [q.def] : []; };
+  // Choix d'une réponse : calculé sur l'état le plus récent (2 appuis presque simultanés sur 2 questions sont gardés tous les deux).
+  const choisirRep = (q: Question, v: string) => {
+    touche.current.add("rep");
+    setS((x) => {
+      const cur = repDe(q, x).filter((y) => y !== NSP), on = cur.includes(v);
+      const n = v === NSP ? [NSP] : q.multi ? (on ? cur.filter((y) => y !== v) : [...cur, v]) : [v];
+      return { ...x, rep: { ...x.rep, [q.champ]: n } };
+    });
+  };
   const e2: Record<string, string> = {};
   for (const q of questions) e2["q_" + q.champ] = repDe(q).length ? "" : q.def || q.nsp ? t.err.q : t.err.q2;
   Object.assign(e2, {
@@ -301,7 +332,7 @@ export default function DevisBobex({ locale, compact = false, id, secours = fals
     "aria-describedby": [avecAide ? `${uid}-${k}-aide` : "", vu[k] && err[k] ? errId(k) : ""].filter(Boolean).join(" ") || undefined,
     className: vu[k] && err[k] ? st.bad : undefined, onBlur: () => setVu((v) => ({ ...v, [k]: true })),
   });
-  const haut = () => racine.current?.scrollIntoView({ block: "start" });
+  const versHaut = () => racine.current?.scrollIntoView({ block: "start" });
   // Va à la première erreur : la place au centre de l'écran et y met le curseur. Mesure : noms des champs seulement.
   const allerErreur = (cles: string[], etape: number) => {
     const fautes = cles.filter((x) => err[x]); const k = fautes[0]; if (!k) return;
@@ -318,7 +349,7 @@ export default function DevisBobex({ locale, compact = false, id, secours = fals
     setVu((v) => ({ ...v, ...Object.fromEntries(cles.map((k) => [k, true])) }));
     if (cles.some((k) => e1[k])) return allerErreur(cles, 1);
     maj({ etape: 2 }); suivi("devis-etape-2", { besoin: s.besoin, prerempli: pre ? "oui" : "non" });
-    setTimeout(() => { haut(); racine.current?.querySelector<HTMLElement>("h2, [data-titre]")?.focus({ preventScroll: true }); }, 30);
+    setTimeout(() => { versHaut(); racine.current?.querySelector<HTMLElement>("h2, [data-titre]")?.focus({ preventScroll: true }); }, 30);
   }
   // Description envoyée : celle de la personne, sinon composée à partir du besoin et des réponses (le partenaire en exige une).
   const libelles = () => questions.map((q) => repDe(q).filter((v) => v !== NSP).map((v) => q.choix.find((c) => c.v === v)?.[lang]).filter(Boolean).join(", ")).filter(Boolean);
@@ -349,7 +380,7 @@ export default function DevisBobex({ locale, compact = false, id, secours = fals
       try { localStorage.removeItem(CLE); } catch { /* rien */ }
       touche.current.clear();
       setS({ ...VIDE, etape: 3 }); setVu({});
-      setTimeout(() => { haut(); racine.current?.querySelector<HTMLElement>("[data-titre]")?.focus({ preventScroll: true }); }, 30);
+      setTimeout(() => { versHaut(); racine.current?.querySelector<HTMLElement>("[data-titre]")?.focus({ preventScroll: true }); }, 30);
     } catch { setErrServeur(t.err.serveur); } finally { setEnvoi(false); }
   }
   function oublier() {
@@ -358,7 +389,19 @@ export default function DevisBobex({ locale, compact = false, id, secours = fals
     setS({ ...VIDE });
   }
 
-  if (cache) return null;
+  // Secours masqué (la page a déjà un formulaire visible) : sur mobile, un bouton qui remonte à ce formulaire.
+  if (cache) {
+    if (!secours) return null;
+    const remonter = (e: React.MouseEvent) => {
+      const cible = Array.from(document.querySelectorAll<HTMLElement>("[data-devis]")).find((el) => el.offsetParent !== null);
+      if (!cible) return;
+      e.preventDefault();
+      suivi("devis-bouton", { page: location.pathname, bas: "oui" });
+      cible.scrollIntoView({ block: "start" });
+      cible.querySelector<HTMLElement>("[data-k] button, [data-k] input")?.focus({ preventScroll: true });
+    };
+    return <p className={st.bas} style={{ ["--bx-a" as string]: CFG.accent }}><a href="#devis" data-devis-bas="" className={st.basBtn} onClick={remonter}>{lang === "nl" ? "Mijn offertes aanvragen" : "Demander mes devis"}</a></p>;
+  }
   const bar = (n: number) => (
     <div className={st.prog}><p className={st.etape}>{t.etape(n)}</p><div className={st.track} aria-hidden="true"><div style={{ width: n === 1 ? "50%" : "100%" }} /></div></div>
   );
@@ -392,14 +435,17 @@ export default function DevisBobex({ locale, compact = false, id, secours = fals
   const rueSeule = rues.length > 0 && rues.includes(s.adresse.trim());
   const phrasesDe = (d: string) => d.split(/\.\s*/).map((x) => x.trim()).filter(Boolean);
   const basculer = (ph: string) => {
-    const l = phrasesDe(s.desc);
-    const n = l.includes(ph) ? l.filter((x) => x !== ph) : [...l, ph];
-    saisir({ desc: n.length ? n.join(". ") + "." : "" });
+    touche.current.add("desc");
+    setS((x) => {
+      const l = phrasesDe(x.desc);
+      const n = l.includes(ph) ? l.filter((y) => y !== ph) : [...l, ph];
+      return { ...x, desc: n.length ? n.join(". ") + "." : "" };
+    });
   };
 
   return (
     <div ref={racine} id={secours ? "devis" : undefined} data-devis="" onPointerDownCapture={commencer} onKeyDownCapture={commencer} onInputCapture={commencer}
-      className={`${st.box} ${compact ? st.compact : ""} ${secours ? st.secours : ""}`} style={{ ["--bx-a" as string]: CFG.accent }}>
+      className={`${st.box} ${compact ? st.compact : ""} ${secours ? st.secours : ""} ${haut ? st.haut : ""}`} style={{ ["--bx-a" as string]: CFG.accent }}>
       {s.etape === 3 ? (
         <div className={st.merci} role="status">
           <h2 className={st.h} tabIndex={-1} data-titre="">{t.merciT}</h2>
@@ -440,16 +486,12 @@ export default function DevisBobex({ locale, compact = false, id, secours = fals
       ) : (
         <form key="etape2" noValidate onSubmit={(e) => { e.preventDefault(); envoyer(); }} aria-label={t.etape(2)}>
           {bar(2)}
-          <button type="button" className={st.retour} onClick={() => { maj({ etape: 1 }); setTimeout(haut, 30); }}>{t.retour}</button>
+          <button type="button" className={st.retour} onClick={() => { maj({ etape: 1 }); setTimeout(versHaut, 30); }}>{t.retour}</button>
           <h2 className={st.h} tabIndex={-1} data-titre="">{t.titre2}</h2>
           <p className={st.recap}>{besoin?.[lang]} · {s.cp} {s.commune} · {s.tel}</p>
           {questions.map((q) => {
             const choix = q.nsp ? [...q.choix, { v: NSP, fr: T.fr.nsp, nl: T.nl.nsp }] : q.choix;
-            return cartes("q_" + q.champ, q[lang], choix.map((c) => ({ v: c.v, l: c[lang] })), (v) => repDe(q).includes(v), (v) => {
-              const cur = repDe(q).filter((x) => x !== NSP), on = cur.includes(v);
-              const n = v === NSP ? [NSP] : q.multi ? (on ? cur.filter((x) => x !== v) : [...cur, v]) : [v];
-              saisir({ rep: { ...s.rep, [q.champ]: n } });
-            });
+            return cartes("q_" + q.champ, q[lang], choix.map((c) => ({ v: c.v, l: c[lang] })), (v) => repDe(q).includes(v), (v) => choisirRep(q, v));
           })}
           {champ("prenom", t.prenom, { autoComplete: "given-name", autoCapitalize: "words", enterKeyHint: "next" })}
           {champ("nom", t.nom, { autoComplete: "family-name", autoCapitalize: "words", enterKeyHint: "next" })}

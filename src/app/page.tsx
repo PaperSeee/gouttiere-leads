@@ -10,6 +10,7 @@ import { blogPosts, getRecentPosts } from "@/lib/blog";
 import GutterIllustration from "@/components/GutterIllustration";
 import { avecOg } from "@/lib/og";
 
+import DevisBobex from "@/components/DevisBobex";
 export const metadata: Metadata = avecOg({
   title: { absolute: "Nettoyage et entretien de gouttières à Bruxelles dès 80 €" },
   description:
@@ -204,6 +205,8 @@ export default function HomePage() {
               de corniche, débouche les descentes pluviales et teste l&apos;écoulement. Comptez 80 à 150 € pour une
               maison, dans les 19 communes, avec un prix annoncé avant l&apos;intervention.
             </p>
+            {/* Mobile : formulaire juste sous le titre et le 1er paragraphe (masqué ≥ 768 px). */}
+            <DevisBobex haut compact />
             <ul className="mt-6 grid gap-2.5 sm:grid-cols-2">
               {["Prix annoncé avant l'intervention", "Descentes pluviales comprises", "Chéneaux de corniche aussi", "19 communes de Bruxelles"].map((c) => (
                 <li key={c} className="flex items-center gap-2.5 font-semibold">
@@ -214,7 +217,7 @@ export default function HomePage() {
             </ul>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <DevisCta className="flex items-center justify-center gap-2 rounded-xl bg-[#F97316] px-7 py-4 text-lg font-extrabold text-white shadow-[0_12px_30px_-10px_rgba(249,115,22,0.9)] transition-colors hover:bg-[#EA580C]" />
-              <a href="#devis-rapide" className="flex items-center justify-center gap-2 rounded-xl border-2 border-white/25 px-7 py-4 text-lg font-bold text-white transition-colors hover:border-white/60 lg:hidden">
+              <a href="#devis-rapide" className="hidden items-center justify-center gap-2 rounded-xl border-2 border-white/25 px-7 py-4 text-lg font-bold text-white transition-colors hover:border-white/60 md:flex lg:hidden">
                 Devis en ligne
                 <ArrowRight size={20} />
               </a>
@@ -222,7 +225,7 @@ export default function HomePage() {
             <p className="mt-3 text-sm text-green-50/60">Lun–ven 7h30–18h · sam 8h–14h</p>
           </div>
 
-          <div id="devis-rapide" className="scroll-mt-32 rounded-3xl bg-white p-6 text-gray-800 shadow-2xl shadow-black/30 sm:p-7">
+          <div id="devis-rapide" className="hidden scroll-mt-32 rounded-3xl md:block bg-white p-6 text-gray-800 shadow-2xl shadow-black/30 sm:p-7">
             <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-[#1F7A55]">Devis gratuit</p>
             <h2 className="mt-1 text-2xl font-extrabold text-[#133826]">Recevez votre prix</h2>
             <p className="mt-1 text-sm text-gray-500">Un conseiller vous rappelle, puis des professionnels vous contactent pour le devis.</p>

@@ -69,3 +69,11 @@
 .source { margin: 0; font-size: 16px; color: #4b5563; }
 .barCache { display: none; }
 
+/* 06/12/2026 soir : formulaire sous le H1 + 1er paragraphe sur mobile seulement (DevisBobex haut), et bouton
+   « Demander mes devis » qui remplace le formulaire du bas quand la page en a déjà un visible. */
+.haut { margin-top: 20px; margin-bottom: 28px; }
+@media (min-width: 768px) { .haut { display: none !important; } }
+.bas { margin: 32px auto; width: calc(100% - 32px); max-width: 640px; }
+.basBtn { display: flex; align-items: center; justify-content: center; min-height: 60px; border-radius: 12px; background: var(--bx-a, #1d4ed8); color: #fff !important; font-weight: 800; font-size: 20px; text-decoration: none !important; text-align: center; padding: 10px 16px; line-height: 1.25; }
+.basBtn:focus-visible { outline: 3px solid #111827; outline-offset: 3px; }
+@media (min-width: 768px) { .bas { display: none; } }

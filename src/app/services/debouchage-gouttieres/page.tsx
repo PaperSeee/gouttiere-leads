@@ -8,6 +8,7 @@ import ServiceGuides from "@/components/ServiceGuides";
 import TrustNote from "@/components/TrustNote";
 import { avecOg } from "@/lib/og";
 
+import DevisBobex from "@/components/DevisBobex";
 const communes = [
   { name: "Anderlecht", slug: "anderlecht" },
   { name: "Auderghem", slug: "auderghem" },
@@ -91,6 +92,8 @@ export default function DebouchageGouttieres() {
             <p className="text-red-100 text-lg mb-6 leading-relaxed">
               Le débouchage d&apos;une gouttière ou d&apos;une descente pluviale à Bruxelles coûte en général 120 à 160 € en semaine et 160 à 200 € le week-end ou un jour férié, test d&apos;écoulement compris. Il se demande dès que l&apos;eau passe par-dessus la gouttière pendant la pluie, avant qu&apos;elle n&apos;atteigne la façade ou les fondations.
             </p>
+            {/* Mobile : formulaire juste sous le titre et le 1er paragraphe (masqué ≥ 768 px). */}
+            <DevisBobex haut compact />
             <div className="flex flex-col sm:flex-row gap-4">
               <DevisCta className="flex items-center justify-center gap-2 bg-yellow-400 hover:bg-yellow-300 text-red-900 font-bold px-6 py-4 rounded-xl text-lg transition-colors" />
             </div>
@@ -223,7 +226,7 @@ export default function DebouchageGouttieres() {
       <ServiceGuides service="debouchage-gouttieres" title="Guides : débordement et descente bouchée" />
 
 
-      <section id="devis" className="py-16 bg-gray-50">
+      <section id="devis" className="hidden md:block py-16 bg-gray-50">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl font-bold text-center text-gray-900 mb-8">Signaler un débordement</h2>
           <div className="bg-white rounded-2xl p-6 shadow-sm">

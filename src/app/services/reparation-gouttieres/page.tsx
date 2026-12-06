@@ -7,6 +7,7 @@ import ContactForm from "@/components/ContactForm";
 import ServiceGuides from "@/components/ServiceGuides";
 import { avecOg } from "@/lib/og";
 
+import DevisBobex from "@/components/DevisBobex";
 export const metadata: Metadata = avecOg({
   title: { absolute: "Réparation de gouttières à Bruxelles | Gouttières Bruxelles" },
   description:
@@ -90,6 +91,8 @@ export default function ReparationGouttieres() {
             <p className="text-gray-300 text-lg mb-6 leading-relaxed">
               Réparer une gouttière à Bruxelles coûte en général 40 à 80 € pour un joint ou un collet qui fuit, et 8 à 15 € par crochet remplacé ; un tronçon se remplace au mètre, de 15 à 25 €/ml en PVC à 35 à 55 €/ml en zinc, pose comprise. Le devis gratuit tranche entre réparation ciblée et remplacement.
             </p>
+            {/* Mobile : formulaire juste sous le titre et le 1er paragraphe (masqué ≥ 768 px). */}
+            <DevisBobex haut compact />
             <DevisCta className="inline-flex items-center gap-2 bg-[#F97316] hover:bg-orange-500 text-white font-bold px-6 py-3 rounded-xl transition-colors" />
           </div>
         </div>
@@ -228,7 +231,7 @@ export default function ReparationGouttieres() {
         </div>
       </section>
 
-      <section className="py-16 bg-gray-50">
+      <section className="hidden md:block py-16 bg-gray-50">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl font-bold text-center text-gray-900 mb-8">Demander un devis réparation</h2>
           <div className="bg-white rounded-2xl p-6 shadow-sm">

@@ -8,6 +8,7 @@ import ServiceGuides from "@/components/ServiceGuides";
 import TrustNote from "@/components/TrustNote";
 import { avecOg } from "@/lib/og";
 
+import DevisBobex from "@/components/DevisBobex";
 export const metadata: Metadata = avecOg({
   title: { absolute: "Contrat d'entretien de gouttières à Bruxelles" },
   description:
@@ -92,6 +93,8 @@ export default function ContratEntretienGouttieres() {
             <p className="text-gray-300 text-lg mb-6 leading-relaxed">
               Un contrat d&apos;entretien de gouttières prévoit un ou deux passages planifiés chaque année — à l&apos;automne après la chute des feuilles, et au printemps si de grands arbres surplombent le toit — avec nettoyage, test d&apos;écoulement et contrôle de l&apos;état. Il convient surtout aux copropriétés et aux maisons sous les arbres ; les conditions figurent dans un devis gratuit.
             </p>
+            {/* Mobile : formulaire juste sous le titre et le 1er paragraphe (masqué ≥ 768 px). */}
+            <DevisBobex haut compact />
             <div className="flex flex-col sm:flex-row gap-4">
               <DevisCta className="flex items-center justify-center gap-2 bg-[#F97316] hover:bg-orange-500 text-white font-bold px-6 py-3 rounded-xl transition-colors" />
               <a href="#devis" className="flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white font-bold px-6 py-3 rounded-xl transition-colors">
@@ -215,7 +218,7 @@ export default function ContratEntretienGouttieres() {
       {/* Devis */}
       <ServiceGuides service="contrat-entretien-gouttieres" title="Guides : entretien, copropriété, locataire" />
 
-      <section id="devis" className="py-16 bg-gray-50">
+      <section id="devis" className="hidden md:block py-16 bg-gray-50">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl font-bold text-center text-gray-900 mb-8">Demandez votre devis gratuit</h2>
           <div className="bg-white rounded-2xl p-6 shadow-sm">

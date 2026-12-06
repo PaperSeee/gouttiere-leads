@@ -10,6 +10,7 @@ import { CommuneConseils, CommuneDetail, CommuneQuickLinks, NeighborCommunes } f
 import { localFaqs, localFaqSchema, getCommune } from "@/lib/communes"
 import { avecOg } from "@/lib/og";
 
+import DevisBobex from "@/components/DevisBobex";
 export const metadata: Metadata = avecOg({
   title: { absolute: "Nettoyage de gouttières à Watermael-Boitsfort dès 80 €" },
   description:
@@ -56,6 +57,8 @@ export default function WatermealBoitsfortPage() {
               <p className="text-gray-600 text-lg leading-relaxed mb-7 max-w-xl">
                 {getCommune("watermael-boitsfort").answer}
               </p>
+              {/* Mobile : formulaire juste sous le titre et le 1er paragraphe (masqué ≥ 768 px). */}
+              <DevisBobex haut compact />
               <div className="flex flex-wrap gap-3">
                 <DevisCta className="inline-flex items-center gap-2 bg-[#F97316] hover:bg-orange-500 text-white font-bold px-6 py-3.5 rounded-xl transition-colors shadow-md shadow-orange-100" />
                 <a href="#devis" className="inline-flex items-center gap-2 border-2 border-gray-200 hover:border-[#1A4731] text-gray-700 hover:text-[#1A4731] font-semibold px-6 py-3.5 rounded-xl transition-colors">
@@ -195,7 +198,7 @@ export default function WatermealBoitsfortPage() {
 
       <CommuneConseils slug="watermael-boitsfort" />
 
-      <section id="devis" className="py-14 bg-white">
+      <section id="devis" className="hidden md:block py-14 bg-white">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-8">
             <h2 className="text-2xl font-bold text-gray-900 mb-2">Devis gratuit — Watermael-Boitsfort</h2>

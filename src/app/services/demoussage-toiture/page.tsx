@@ -7,6 +7,7 @@ import ContactForm from "@/components/ContactForm";
 import ServiceGuides from "@/components/ServiceGuides";
 import { avecOg } from "@/lib/og";
 
+import DevisBobex from "@/components/DevisBobex";
 export const metadata: Metadata = avecOg({
   title: { absolute: "Démoussage de toiture à Bruxelles — 8 à 20 €/m²" },
   description:
@@ -122,6 +123,8 @@ export default function DemoussageToiture() {
               couverture 3 à 5 ans. Comptez 8 à 20 €/m² (prix observés en Belgique, relevé le 11/10/2026), gouttières nettoyées lors de la même visite. Devis
               gratuit, prix annoncé avant les travaux.
             </p>
+            {/* Mobile : formulaire juste sous le titre et le 1er paragraphe (masqué ≥ 768 px). */}
+            <DevisBobex haut compact />
             <DevisCta className="inline-flex items-center gap-2 bg-[#F97316] hover:bg-orange-500 text-white font-bold px-6 py-3 rounded-xl transition-colors" />
           </div>
         </div>
@@ -268,7 +271,7 @@ export default function DemoussageToiture() {
         </div>
       </section>
 
-      <section className="py-16 bg-gray-50">
+      <section className="hidden md:block py-16 bg-gray-50">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-2xl font-bold text-center text-gray-900 mb-8">Devis démoussage gratuit</h2>
           <div className="bg-white rounded-2xl p-6 shadow-sm">
