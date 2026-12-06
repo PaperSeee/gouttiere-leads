@@ -74,15 +74,10 @@ export default function Confidentialite() {
                 <strong>Umami</strong> mesure la fréquentation (pages vues, clics sur les boutons de devis) sans cookie
                 et sans vous identifier.
               </p>
-              <p className="text-gray-700 leading-relaxed mb-3">
-                <strong>Microsoft Clarity</strong> (Microsoft Ireland Operations Ltd) mesure les pages vues, les clics
-                et le défilement, et peut relire des sessions de navigation, les saisies dans les formulaires étant
-                masquées. Ses cookies ne sont déposés qu&apos;après votre accord dans le bandeau affiché lors de la
-                première visite ; sans accord, Clarity fonctionne sans cookie.
-              </p>
               <p className="text-gray-700 leading-relaxed">
-                <strong>Google Analytics 4</strong> (Google Ireland Ltd), lorsqu&apos;il est activé sur le site, ne
-                dépose ses cookies qu&apos;après votre accord. Aucun cookie publicitaire n&apos;est utilisé. Vous pouvez
+                Le site ne dépose aucun cookie de mesure ni publicitaire. <strong>Google Analytics 4</strong>{" "}
+                (Google Ireland Ltd) n&apos;est pas activé sur ce site ; s&apos;il l&apos;était un jour, il ne
+                déposerait ses cookies qu&apos;après votre accord. Vous pouvez
                 changer d&apos;avis en effaçant les données du site dans votre navigateur.
               </p>
             </section>

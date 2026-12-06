@@ -1,6 +1,5 @@
 import { DevisBar } from "@/components/DevisCta";
 import DevisBobex from "@/components/DevisBobex";
-import ClarityTag from "@/components/Clarity";
 import Analytics from "@/components/Analytics";
 import type { Metadata, Viewport } from "next";
 import { Inter, Sora } from "next/font/google";
@@ -165,7 +164,6 @@ export default function RootLayout({
         <DevisBobex secours />
         <Footer />
         <DevisBar />
-        <ClarityTag id="yntj10qd01" />
         <Analytics gaId={process.env.NEXT_PUBLIC_GA_ID} />
         <Umami id="9abc2d7f-e1ed-4ffa-8e98-bc9ae981a757" />
       </body>

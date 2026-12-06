@@ -2,20 +2,18 @@
 
 /**
  * Mesure des conversions : GA4 (si NEXT_PUBLIC_GA_ID est défini) + suivi des clics
- * sur les liens tel: et WhatsApp, envoyés à GA4 et à Microsoft Clarity.
- * GA4 démarre en Consent Mode v2 « denied » et suit le choix du bandeau cookies
- * (même clé localStorage que le composant Clarity).
+ * sur les liens tel: et WhatsApp, envoyés à GA4.
+ * GA4 démarre en Consent Mode v2 « denied » : sans bandeau de consentement ni
+ * identifiant GA4, le site ne dépose aucun cookie (Umami, sans cookie, reste actif).
  */
 import Script from "next/script";
 import { useEffect } from "react";
-import { CONSENT_EVENT } from "./Clarity";
 
 type W = Window & {
   gtag?: (...a: unknown[]) => void;
-  clarity?: (...a: unknown[]) => void;
 };
 
-const CONSENT_KEY = "ck-consent";
+const CONSENT_KEY = "ga-consent";
 
 function consentState(): "granted" | "denied" {
   try {
@@ -38,17 +36,14 @@ export default function Analytics({ gaId }: { gaId?: string }) {
       if (!kind) return;
       const params = { link_url: href, page_path: window.location.pathname, link_text: (link.textContent || "").trim().slice(0, 60) };
       w.gtag?.("event", kind, params);
-      w.clarity?.("event", kind);
     };
 
     const syncConsent = () => w.gtag?.("consent", "update", { analytics_storage: consentState() });
 
     document.addEventListener("click", onClick, { capture: true });
-    window.addEventListener(CONSENT_EVENT, syncConsent);
     window.addEventListener("storage", syncConsent);
     return () => {
       document.removeEventListener("click", onClick, { capture: true });
-      window.removeEventListener(CONSENT_EVENT, syncConsent);
       window.removeEventListener("storage", syncConsent);
     };
   }, []);
