@@ -183,7 +183,12 @@ export default function NettoyageToiture() {
                 <Link href="/services/nettoyage-gouttieres" className="font-semibold text-[#1A4731] hover:text-[#F97316]">
                   nettoyage de gouttières
                 </Link>{" "}
-                et le nettoyage de toiture se combinent souvent en une seule intervention.
+                et le nettoyage de toiture se combinent souvent en une seule intervention. Sur une maison à
+                corniche, la même logique vaut pour le{" "}
+                <Link href="/services/nettoyage-corniche" className="font-semibold text-[#1A4731] hover:text-[#F97316]">
+                  nettoyage du chéneau
+                </Link>
+                .
               </p>
 
               <h2 className="text-2xl font-bold text-gray-900 mb-4 mt-8">Ce que comprend la prestation</h2>

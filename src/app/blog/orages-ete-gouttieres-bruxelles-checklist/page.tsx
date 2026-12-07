@@ -150,7 +150,7 @@ export default function BlogOragesEteGouttieres() {
               <li><strong>2. Testez les descentes</strong> : lors d&apos;une pluie normale, l&apos;eau doit s&apos;écouler franchement au pied de chaque descente</li>
               <li><strong>3. Vérifiez les crapaudines</strong> : ces grilles au sommet des descentes se bouchent en premier</li>
               <li><strong>4. Contrôlez les regards d&apos;égout</strong> au pied des descentes : un regard obstrué fait refouler l&apos;eau même si la gouttière est propre</li>
-              <li><strong>5. Faites nettoyer le chéneau complet</strong> si le dernier entretien date de plus de 6 mois</li>
+              <li><strong>5. Faites <Link href="/services/nettoyage-corniche">nettoyer le chéneau</Link> complet</strong> si le dernier entretien date de plus de 6 mois</li>
               <li><strong>6. Faites vérifier pentes et fixations</strong> : un orage accompagné de rafales teste chaque crochet</li>
               <li><strong>7. Conservez la facture d&apos;entretien</strong> : en cas de sinistre, c&apos;est votre preuve face à l&apos;assureur — voir notre article sur <Link href="/blog/degat-des-eaux-gouttiere-assurance-bruxelles">l&apos;assurance et les dégâts des eaux</Link></li>
             </ul>
