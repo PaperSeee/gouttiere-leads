@@ -216,7 +216,7 @@ export const guides: Guide[] = [
     ...PUBLISHED,
     category: "Conseils",
     readTime: "7 min",
-    imageUrl: "https://images.unsplash.com/photo-1504510533704-35680f356dfd?w=800&q=80",
+    imageUrl: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=800&q=80",
     imageAlt: "Façade d'une maison louée avec gouttière et descente pluviale",
     excerpt:
       "Nettoyage, réparation, remplacement : entre locataire et propriétaire, la question revient chaque automne. Voici les principes qui s'appliquent à Bruxelles et les réflexes pour éviter un litige.",
@@ -601,7 +601,7 @@ export const guides: Guide[] = [
     ...PUBLISHED,
     category: "Conseils",
     readTime: "6 min",
-    imageUrl: "https://images.unsplash.com/photo-1504510533704-35680f356dfd?w=800&q=80",
+    imageUrl: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=800&q=80",
     imageAlt: "Devis et contrôle avant un nettoyage de gouttières",
     excerpt:
       "« On passait dans le quartier, vos gouttières sont bouchées. » Chaque automne, le démarchage reprend. Voici comment reconnaître une offre douteuse et ce qu'il faut vérifier avant de faire appel à une entreprise.",

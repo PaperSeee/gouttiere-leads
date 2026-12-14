@@ -18,14 +18,14 @@ export const metadata: Metadata = avecOg({
     type: "article",
     title: "Quand Nettoyer ses Gouttières ? Calendrier d'Entretien à Bruxelles",
     description: "Fréquence recommandée, meilleurs moments de l'année et signes d'alerte pour l'entretien de vos gouttières à Bruxelles.",
-    images: [{ url: "https://images.unsplash.com/photo-1504510533704-35680f356dfd?w=1200&q=80", width: 1200, height: 630, alt: "Calendrier entretien gouttières Bruxelles" }],
+    images: [{ url: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=1200&q=80", width: 1200, height: 630, alt: "Calendrier entretien gouttières Bruxelles" }],
     publishedTime: "2026-05-29",
   },
   twitter: {
     card: "summary_large_image",
     title: "Quand Nettoyer ses Gouttières ? Calendrier Bruxelles",
     description: "Fréquence, meilleurs moments, signes d'alerte — guide complet pour l'entretien de vos gouttières.",
-    images: ["https://images.unsplash.com/photo-1504510533704-35680f356dfd?w=1200&q=80"],
+    images: ["https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=1200&q=80"],
   },
 })
 
@@ -44,7 +44,7 @@ export default function BlogEntretienGouttieresMomentPage() {
         publisher: PUBLISHER_REF,
         datePublished: "2026-05-29",
         dateModified: "2026-10-13",
-        image: "https://images.unsplash.com/photo-1504510533704-35680f356dfd?w=1200&q=80",
+        image: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=1200&q=80",
         mainEntityOfPage: { "@type": "WebPage", "@id": `${DOMAIN}/blog/entretien-gouttieres-quand-faire` },
         inLanguage: "fr-BE",
         keywords: "entretien gouttières bruxelles, quand nettoyer gouttières, fréquence nettoyage gouttières",

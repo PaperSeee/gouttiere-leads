@@ -114,7 +114,7 @@ export const blogPosts: BlogPost[] = [
     dateLabel: "29 mai 2026",
     category: "Entretien",
     readTime: "7 min",
-    imageUrl: "https://images.unsplash.com/photo-1504510533704-35680f356dfd?w=800&q=80",
+    imageUrl: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=800&q=80",
     imageAlt: "Calendrier d'entretien des gouttières à Bruxelles",
     excerpt: "Beaucoup de propriétaires bruxellois ne savent pas à quelle fréquence entretenir leurs gouttières. La règle à Bruxelles : un nettoyage par an, fin novembre, et un deuxième au printemps si des arbres surplombent le toit. Voici le calendrier complet.",
     services: ["nettoyage-gouttieres", "contrat-entretien-gouttieres"],

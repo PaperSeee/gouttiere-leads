@@ -18,14 +18,14 @@ export const metadata: Metadata = avecOg({
     type: "article",
     title: "Prix Remplacement Gouttières Bruxelles 2026 — Tarifs Détaillés",
     description: "Tarifs réels par matériau et type de maison pour le remplacement de gouttières à Bruxelles en 2026.",
-    images: [{ url: "https://images.unsplash.com/photo-1504510533704-35680f356dfd?w=1200&q=80", width: 1200, height: 630, alt: "Remplacement gouttières Bruxelles prix" }],
+    images: [{ url: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=1200&q=80", width: 1200, height: 630, alt: "Remplacement gouttières Bruxelles prix" }],
     publishedTime: "2026-06-05",
   },
   twitter: {
     card: "summary_large_image",
     title: "Prix Remplacement Gouttières Bruxelles 2026",
     description: "Tarifs détaillés pour le remplacement de gouttières à Bruxelles selon le matériau.",
-    images: ["https://images.unsplash.com/photo-1504510533704-35680f356dfd?w=1200&q=80"],
+    images: ["https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=1200&q=80"],
   },
 })
 
@@ -45,7 +45,7 @@ export default function BlogPrixRemplacementGouttieresBruxelles2026Page() {
         publisher: PUBLISHER_REF,
         datePublished: "2026-06-05",
         dateModified: "2026-10-13",
-        image: "https://images.unsplash.com/photo-1504510533704-35680f356dfd?w=1200&q=80",
+        image: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=1200&q=80",
         mainEntityOfPage: { "@type": "WebPage", "@id": `${DOMAIN}/blog/${SLUG}` },
         inLanguage: "fr-BE",
         keywords: "prix remplacement gouttières bruxelles, coût changement gouttière, tarif pose gouttière belgique",
