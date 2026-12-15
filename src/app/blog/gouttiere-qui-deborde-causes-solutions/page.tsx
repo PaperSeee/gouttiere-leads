@@ -410,7 +410,7 @@ export default function BlogDebordementPage() {
               { label: "Débouchage gouttières urgence", href: "/services/debouchage-gouttieres" },
               { label: "Nettoyage de gouttières", href: "/services/nettoyage-gouttieres" },
               { label: "Réparation gouttières", href: "/services/reparation-gouttieres" },
-              { label: "Préparer ses gouttières pour l'automne", href: "/blog/preparer-gouttieres-automne-bruxelles" },
+              { label: "Quand nettoyer ses gouttières ?", href: "/blog/entretien-gouttieres-quand-faire" },
               { label: "Descente pluviale bouchée", href: "/blog/descente-pluviale-bouchee" },
             ].map((link) => (
               <Link

@@ -207,7 +207,7 @@ export default function BlogInfiltrationEauFacadeGouttieres() {
               { label: "Gouttière qui déborde", href: "/blog/gouttiere-qui-deborde-causes-solutions" },
               { label: "Quand nettoyer ses gouttières ?", href: "/blog/entretien-gouttieres-quand-faire" },
               { label: "Prix nettoyage gouttières", href: "/tarifs" },
-              { label: "Préparer l'automne", href: "/blog/preparer-gouttieres-automne-bruxelles" },
+              { label: "Réparation de gouttières", href: "/services/reparation-gouttieres" },
               { label: "Matériaux gouttières", href: "/types-gouttieres" },
               { label: "Chéneau et corniche : l'entretien", href: "/blog/chenau-corniche-entretien" },
               { label: "Gouttière qui fuit ou qui goutte", href: "/blog/gouttiere-qui-fuit" },

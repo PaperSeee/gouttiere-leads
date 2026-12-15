@@ -14,7 +14,7 @@ const BASE_URL = "https://www.nettoyage-gouttieres-bruxelles.be";
 // Dates recalées le 25/11/2026 sur le dernier commit de texte (hors correctifs Open Graph du 22/11).
 const LAST_MODIFIED: Record<string, string> = {
   "": "2026-12-02",
-  "/types-gouttieres": "2026-10-13",
+  "/types-gouttieres": "2026-12-15",
   "/tarifs": "2026-12-02",
   "/faq": "2026-10-13",
   "/contact": "2026-10-13",
@@ -44,12 +44,11 @@ const COMMUNE_DEFAULT_LAST_MODIFIED = "2026-12-02";
 const BLOG_LAST_MODIFIED: Record<string, string> = {
   "degat-des-eaux-gouttiere-assurance-bruxelles": "2026-10-13",
   "demoussage-toiture-bruxelles-quand-comment-prix": "2026-10-13",
-  "entretien-gouttieres-quand-faire": "2026-10-13",
+  "entretien-gouttieres-quand-faire": "2026-12-15",
   "gouttiere-gel-hiver-bruxelles-protection": "2026-10-13",
   "gouttiere-qui-deborde-causes-solutions": "2026-10-13",
   "infiltration-eau-facade-gouttieres": "2026-10-13",
   "orages-ete-gouttieres-bruxelles-checklist": "2026-10-13",
-  "preparer-gouttieres-automne-bruxelles": "2026-10-13",
   "prix-remplacement-gouttieres-bruxelles-2026": "2026-10-13",
   "produits-nettoyage-gouttieres-bruxelles": "2026-10-13",
   "protection-gouttieres-anti-feuilles-bruxelles": "2026-10-13",

@@ -43,7 +43,7 @@ export default function BlogEntretienGouttieresMomentPage() {
         author: EDITOR_REF,
         publisher: PUBLISHER_REF,
         datePublished: "2026-05-29",
-        dateModified: "2026-10-13",
+        dateModified: "2026-12-15",
         image: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=1200&q=80",
         mainEntityOfPage: { "@type": "WebPage", "@id": `${DOMAIN}/blog/entretien-gouttieres-quand-faire` },
         inLanguage: "fr-BE",
@@ -339,6 +339,37 @@ export default function BlogEntretienGouttieresMomentPage() {
             </div>
 
             {/* FAQ */}
+            <h2 className="text-2xl font-bold text-gray-900 mt-10 mb-4">
+              Avant l&apos;automne : la checklist en 8 points
+            </h2>
+            <p>
+              Un contrôle fin août ou début septembre, avant les premières feuilles, permet d&apos;aborder l&apos;automne avec des descentes dégagées ; le nettoyage complet se fait ensuite fin novembre. Les arbres qui bouchent le plus les gouttières à Bruxelles : le platane (grandes feuilles et boules séchées), le tilleul (petites feuilles qui passent dans les descentes), le marronnier (bogues et ombre qui favorise la mousse), le chêne (feuilles et glands jusqu&apos;en janvier) et le peuplier (coton au printemps).
+            </p>
+            <ul className="list-none space-y-3 my-4 not-prose">
+              {[
+                "Pente des gouttières : aucun tronçon ne penche à l'envers ni ne se détache de son support.",
+                "Végétation : herbe, mousse ou petites plantes dans la gouttière = débris accumulés depuis longtemps.",
+                "Descentes pluviales : sous une pluie modérée, l'eau s'écoule régulièrement, sans débordement aux jonctions.",
+                "Façade : des traînées sombres sous les descentes signalent un débordement ou une fuite.",
+                "Joints et raccords : un joint défaillant laisse couler l'eau directement sur la façade.",
+                "Crochets et fixations : un crochet lâche ou corrodé crée un creux qui retient l'eau.",
+                "Combles et cave : après une forte pluie, aucune trace d'humidité sur les chevrons ni sur les murs.",
+                "Mousses sur la toiture : elles migrent vers les gouttières à chaque pluie ; un démoussage les limite.",
+              ].map((item) => (
+                <li key={item} className="flex items-start gap-3">
+                  <CheckCircle size={18} className="text-[#F97316] mt-0.5 flex-shrink-0" />
+                  <span className="text-gray-700 text-sm">{item}</span>
+                </li>
+              ))}
+            </ul>
+            <p>
+              Un ou plusieurs points cochés, des gouttières à plus d&apos;un étage ou un zinc ancien : mieux vaut un{" "}
+              <Link href="/services/nettoyage-gouttieres" className="text-[#1A4731] font-semibold hover:text-[#F97316] transition-colors">
+                nettoyage professionnel de gouttières
+              </Link>
+              .
+            </p>
+
             <h2 className="text-2xl font-bold text-gray-900 mt-10 mb-4">Questions fréquentes</h2>
             <div className="space-y-4 not-prose">
               {[
@@ -447,7 +478,7 @@ export default function BlogEntretienGouttieresMomentPage() {
             {[
               { label: "Nettoyage de gouttières", href: "/services/nettoyage-gouttieres" },
               { label: "Prix nettoyage gouttières", href: "/tarifs" },
-              { label: "Préparer ses gouttières pour l'automne", href: "/blog/preparer-gouttieres-automne-bruxelles" },
+              { label: "Pose de protections de gouttières", href: "/services/protection-gouttieres" },
               { label: "Gouttière qui déborde", href: "/blog/gouttiere-qui-deborde-causes-solutions" },
               { label: "Démoussage de toiture", href: "/services/demoussage-toiture" },
               { label: "Nettoyer ses gouttières soi-même", href: "/blog/nettoyer-gouttieres-soi-meme" },

@@ -214,7 +214,7 @@ export default function BlogGouttiereGelHiver() {
           <h2 className="text-lg font-bold text-gray-900 mb-4">À lire aussi</h2>
           <div className="flex flex-wrap gap-3">
             {[
-              { label: "Préparer l'automne", href: "/blog/preparer-gouttieres-automne-bruxelles" },
+              { label: "Pose de protections de gouttières", href: "/services/protection-gouttieres" },
               { label: "Quand nettoyer ses gouttières ?", href: "/blog/entretien-gouttieres-quand-faire" },
               { label: "Gouttière qui déborde", href: "/blog/gouttiere-qui-deborde-causes-solutions" },
               { label: "Protections anti-feuilles", href: "/blog/protection-gouttieres-anti-feuilles-bruxelles" },

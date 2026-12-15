@@ -18,6 +18,8 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // Tri à 90 jours (15/12/2026) : article fusionné dans la page qui répond à la même demande.
+      { source: "/blog/preparer-gouttieres-automne-bruxelles", destination: "/blog/entretien-gouttieres-quand-faire", permanent: true },
       // Articles fusionnés dans la page qui couvre la même intention — 2026-09-23
       { source: "/blog/prix-nettoyage-gouttieres-bruxelles", destination: "/tarifs", permanent: true },
       { source: "/blog/materiaux-gouttieres-zinc-pvc-aluminium", destination: "/types-gouttieres", permanent: true },

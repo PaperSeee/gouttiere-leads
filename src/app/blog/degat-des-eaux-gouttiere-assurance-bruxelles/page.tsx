@@ -230,6 +230,7 @@ export default function BlogDegatDesEauxGouttiereAssurance() {
               { label: "Quand nettoyer ses gouttières ?", href: "/blog/entretien-gouttieres-quand-faire" },
               { label: "Prix nettoyage gouttières", href: "/tarifs" },
               { label: "Protections anti-feuilles", href: "/blog/protection-gouttieres-anti-feuilles-bruxelles" },
+              { label: "Réparation de gouttières", href: "/services/reparation-gouttieres" },
               { label: "Locataire ou propriétaire : qui paie l'entretien ?", href: "/blog/entretien-gouttieres-locataire-proprietaire" },
               { label: "Gouttières en copropriété", href: "/blog/gouttieres-copropriete-bruxelles" },
             ].map((link) => (

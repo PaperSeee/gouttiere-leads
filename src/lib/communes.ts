@@ -852,7 +852,7 @@ export const communes: Commune[] = [
         ],
       ],
     },
-    guides: ["gouttieres-copropriete-bruxelles", "preparer-gouttieres-automne-bruxelles"],
+    guides: ["gouttieres-copropriete-bruxelles", "entretien-gouttieres-quand-faire"],
   },
   {
     slug: "woluwe-saint-pierre",

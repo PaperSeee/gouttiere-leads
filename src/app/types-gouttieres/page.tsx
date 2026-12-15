@@ -5,9 +5,9 @@ import Breadcrumb from "@/components/Breadcrumb";
 import { avecOg } from "@/lib/og";
 
 export const metadata: Metadata = avecOg({
-  title: { absolute: "Types de gouttières : zinc, PVC, aluminium, cuivre" },
+  title: { absolute: "Types de gouttières : PVC, alu, zinc ou cuivre ?" },
   description:
-    "Guide complet des types de gouttières : zinc, PVC, aluminium et cuivre. Avantages, inconvénients, prix et durée de vie.",
+    "Les 4 types de gouttières comparés : PVC, aluminium, zinc et cuivre. Prix au mètre posé, durée de vie, avantages et lequel choisir pour une maison à Bruxelles.",
   alternates: { canonical: "https://www.nettoyage-gouttieres-bruxelles.be/types-gouttieres" },
 });
 
@@ -118,10 +118,10 @@ export default function TypesGouttieres() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
             <h1 className="text-3xl sm:text-4xl font-bold mb-4">
-              Guide Complet des Types de Gouttières
+              Les types de gouttières : PVC, aluminium, zinc ou cuivre ?
             </h1>
             <p className="text-gray-300 text-lg leading-relaxed">
-              Il existe quatre grands types de gouttières : PVC (15 à 25 €/ml posé, 20 à 30 ans de durée de vie), aluminium (25 à 40 €/ml, 30 à 50 ans), zinc (35 à 55 €/ml, 50 à 80 ans) et cuivre (à partir de 80 €/ml, 80 à 100 ans). Le zinc est le matériau historique des maisons bruxelloises, le PVC le plus économique. Prix indicatifs.
+              On distingue quatre types de gouttières selon le matériau : PVC (15 à 25 €/ml posé, 20 à 30 ans de durée de vie), aluminium (25 à 40 €/ml, 30 à 50 ans), zinc (35 à 55 €/ml, 50 à 80 ans) et cuivre (à partir de 80 €/ml, 80 à 100 ans). Petit budget : le PVC, le plus économique. Maison bruxelloise ancienne : le zinc, matériau historique de la ville. Bon compromis : l&apos;aluminium laqué. Prix indicatifs.
             </p>
           </div>
         </div>

@@ -224,7 +224,7 @@ export default function BlogProtectionGouttieresAntiFeuilles() {
             {[
               { label: "Pose de protections anti-feuilles", href: "/services/protection-gouttieres" },
               { label: "Quand nettoyer ses gouttières ?", href: "/blog/entretien-gouttieres-quand-faire" },
-              { label: "Préparer l'automne", href: "/blog/preparer-gouttieres-automne-bruxelles" },
+              { label: "Produits pour nettoyer ses gouttières", href: "/blog/produits-nettoyage-gouttieres-bruxelles" },
               { label: "Gouttière qui déborde", href: "/blog/gouttiere-qui-deborde-causes-solutions" },
               { label: "Matériaux gouttières", href: "/types-gouttieres" },
               { label: "Gouttières et gel en hiver", href: "/blog/gouttiere-gel-hiver-bruxelles-protection" },
